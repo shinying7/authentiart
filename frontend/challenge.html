@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge - AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- OWNER: D. Page styles: <link rel="stylesheet" href="css/pages/challenge.css"> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="card placeholder">
+      <h1>Challenge</h1>
+      <p class="muted">Placeholder. Owner: D. Replace this block with the Human vs AI challenge.</p>
+      <ul>
+        <li>Requires login: call <code>Auth.requireLogin()</code> first.</li>
+        <li><code>GET /api/challenge/next</code>, then show the work with <code>mediaUrl(id)</code>. Use <code>.btn-human</code> and <code>.btn-ai</code> for the two answers.</li>
+        <li><code>POST /api/challenge/answer</code>, then reveal the result: your guess, the answer, what the detector said and who was right, points and streak.</li>
+        <li>When <code>empty</code> is true, show an empty state that tells the player what to do next.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- OWNER: D. Page script: <script src="js/pages/challenge.js"></script> -->
+</body>
+</html>

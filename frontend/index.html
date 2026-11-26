@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/index.css">
+  <!-- OWNER: D. Add your own script below the shared scripts: <script src="js/pages/index.js"></script> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Show where your work came from</h1>
+        <p>AuthentiArt records when you upload an image or video, estimates whether a person or an AI made it, and lets anyone test their eye against the results.</p>
+        <div class="row">
+          <a class="btn btn-primary btn-lg" href="upload.html">Upload your work</a>
+          <a class="btn btn-lg" href="challenge.html">Try the challenge</a>
+        </div>
+        <p class="hero-note muted">Already have a file? <a href="lookup.html">Check whether it was registered first</a>.</p>
+      </div>
+
+      <article class="tag sample" aria-label="Example provenance record">
+        <div class="sample-head">
+          <div>
+            <h3>harbour-sketch.png</h3>
+            <p class="muted">Example record, not a real upload</p>
+          </div>
+          <span class="seal seal-stamp">Verified<br>human</span>
+        </div>
+        <dl class="record">
+          <dt>Record</dt><dd class="mono">M014</dd>
+          <dt>Uploaded</dt><dd>26 Nov 2026, 09:12</dd>
+          <dt>Fingerprint</dt><dd class="mono">9f2c71d0&hellip;b44e1a</dd>
+          <dt>Declared</dt><dd><span class="badge badge-human">Human-made</span></dd>
+          <dt>Detected</dt><dd><span class="badge badge-human">Likely human</span></dd>
+          <dt>Confidence</dt>
+          <dd>
+            <div class="meter meter-human" role="img" aria-label="86 percent confidence"><span style="--value:86%"></span></div>
+            <span class="muted">86 percent, an estimate</span>
+          </dd>
+        </dl>
+      </article>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr-only">What you can do on AuthentiArt</h2>
+      <div class="how-item">
+        <h3>Register your work</h3>
+        <p>Upload an image or video and say how it was made. You get a timestamped record with its SHA-256 fingerprint and a detection report.</p>
+      </div>
+      <div class="how-item">
+        <h3>Check any file</h3>
+        <p>Drop a file into Lookup to see whether an identical copy was registered first, and by whom.</p>
+      </div>
+      <div class="how-item">
+        <h3>Test your eye</h3>
+        <p>Guess whether gallery works are human-made or AI-generated, then compare your accuracy with the detector's.</p>
+      </div>
+    </section>
+
+    <p class="muted small-print">Detection results are estimates, not proof of origin. A timestamp shows when a file reached AuthentiArt, not when it was made.</p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

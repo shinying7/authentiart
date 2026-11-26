@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detection report - AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- OWNER: A. Page styles: <link rel="stylesheet" href="css/pages/report.css"> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="card placeholder">
+      <h1>Detection report</h1>
+      <p class="muted">Placeholder. Owner: A. Replace this block with the report for <code>?id=...</code>.</p>
+      <ul>
+        <li>Calls <code>GET /api/media/detail?id=...</code>; show the image or video with <code>mediaUrl(id)</code>.</li>
+        <li>"You declared" and "System detected" side by side, confidence meter, heuristic and AI scores, explanation.</li>
+        <li>SHA-256 (copyable), upload time, status seal, and the disclaimer that results are estimates.</li>
+        <li>Show a notice when <code>usedFallback</code> is true: the AI service was unavailable.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- OWNER: A. Page script: <script src="js/pages/report.js"></script> -->
+</body>
+</html>

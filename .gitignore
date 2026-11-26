@@ -1,0 +1,19 @@
+out/
+sources.txt
+*.class
+
+# Secrets: never commit the API key
+config.txt
+
+# Runtime data created when the program runs (the sample data lives in data-sample/)
+/data/
+/uploads/
+/certificates/
+*.tmp
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

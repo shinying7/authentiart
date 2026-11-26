@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lookup - AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- OWNER: B. Page styles: <link rel="stylesheet" href="css/pages/lookup.css"> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="card placeholder">
+      <h1>Lookup</h1>
+      <p class="muted">Placeholder. Owner: B. Replace this block with the Provenance Lookup page.</p>
+      <ul>
+        <li>A drop zone and a "Check this file" button. No login needed.</li>
+        <li>Calls <code>POST /api/lookup</code> with the file as the request body.</li>
+        <li>Result: who registered an identical file first and when, or "No record of this exact file".</li>
+        <li>Always show: lookup only matches identical files; edited or re-compressed copies will not match.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- OWNER: B. Page script: <script src="js/pages/lookup.js"></script> -->
+</body>
+</html>

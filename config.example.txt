@@ -1,0 +1,9 @@
+# AI service settings. Copy this file to config.txt and fill in the values.
+# config.txt is ignored by Git. NEVER commit a real API key.
+#
+# Owner: C. Add or rename the fields to match the AI provider the team chooses,
+# and read them with AppConfig.getConfigValue("KEY").
+
+API_URL=
+API_KEY=
+MODEL=

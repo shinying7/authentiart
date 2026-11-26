@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload - AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- OWNER: A. Page styles: <link rel="stylesheet" href="css/pages/upload.css"> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="card placeholder">
+      <h1>Upload</h1>
+      <p class="muted">Placeholder. Owner: A. Replace this block with the upload page (Creators only).</p>
+      <ul>
+        <li>Drop zone with preview, and three declaration cards: Human-made, AI-generated, AI-assisted.</li>
+        <li>Images: <code>POST /api/upload</code> does the analysis. Then open <code>report.html?id=...</code>.</li>
+        <li>Videos: capture 5 frames with canvas, <code>POST /api/upload/frame</code> for each, then <code>POST /api/analyze</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- OWNER: A. Page script: <script src="js/pages/upload.js"></script> -->
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery - AuthentiArt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- OWNER: D. Page styles: <link rel="stylesheet" href="css/pages/gallery.css"> -->
+</head>
+<body>
+  <main class="container" id="app">
+    <section class="card placeholder">
+      <h1>Gallery</h1>
+      <p class="muted">Placeholder. Owner: D. Replace this block with the public gallery.</p>
+      <ul>
+        <li>Calls <code>GET /api/gallery</code>; build cards with the <code>.tag</code> component.</li>
+        <li>Each card: thumbnail or video cover, creator name with the badge when <code>creatorHasBadge</code>, upload time, label, confidence.</li>
+        <li>Filters for photo and video; click a card to open <code>report.html?id=...</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- OWNER: D. Page script: <script src="js/pages/gallery.js"></script> -->
+</body>
+</html>

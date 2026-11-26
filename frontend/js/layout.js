@@ -1,0 +1,88 @@
+/*
+  AuthentiArt page layout.  OWNER: A (Leader). Do not edit; ask A for changes.
+  Renders the header (navigation, user, logout) and the footer on every page, and provides showToast().
+  Needs js/api.js to be loaded first.
+*/
+
+function showToast(message, type) {
+  let region = document.querySelector('.toast-region');
+  if (!region) {
+    region = document.createElement('div');
+    region.className = 'toast-region';
+    region.setAttribute('role', 'status');
+    region.setAttribute('aria-live', 'polite');
+    document.body.appendChild(region);
+  }
+  const toast = document.createElement('div');
+  toast.className = 'toast' + (type ? ' toast-' + type : '');
+  toast.textContent = message;
+  region.appendChild(toast);
+  setTimeout(() => toast.remove(), 5000);
+}
+
+(function () {
+  function navLinks() {
+    const links = [
+      ['gallery.html', 'Gallery'],
+      ['challenge.html', 'Challenge'],
+      ['leaderboard.html', 'Leaderboard'],
+      ['lookup.html', 'Lookup']
+    ];
+    if (Auth.role() === 'CREATOR') {
+      links.push(['upload.html', 'Upload']);
+      links.push(['my-works.html', 'My works']);
+    }
+    if (Auth.role() === 'ADMIN') {
+      links.push(['admin.html', 'Admin']);
+    }
+    const current = location.pathname.split('/').pop() || 'index.html';
+    return links.map(([href, label]) =>
+      '<a href="' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + label + '</a>'
+    ).join('');
+  }
+
+  function userArea() {
+    if (!Auth.isLoggedIn()) {
+      return '<a class="btn btn-quiet btn-sm" href="login.html">Log in</a>'
+           + '<a class="btn btn-primary btn-sm" href="register.html">Register</a>';
+    }
+    return '<span class="who">' + escapeHtml(Auth.username()) + '</span>'
+         + '<span class="creator-badge" id="navBadge" hidden>Verified Human Creator</span>'
+         + '<button class="btn btn-quiet btn-sm" id="logoutButton" type="button">Log out</button>';
+  }
+
+  function render() {
+    const header = document.createElement('header');
+    header.className = 'site-header';
+    header.innerHTML =
+      '<div class="container nav">'
+      + '<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AuthentiArt</a>'
+      + '<nav class="nav-links" aria-label="Main">' + navLinks() + '</nav>'
+      + '<div class="nav-user">' + userArea() + '</div>'
+      + '</div>';
+    document.body.insertBefore(header, document.body.firstChild);
+
+    const footer = document.createElement('footer');
+    footer.className = 'site-footer';
+    footer.innerHTML = '<div class="container"><p>AuthentiArt is a Universiti Malaya FOP project. '
+      + 'Detection results are estimates, and an upload time shows when a file reached AuthentiArt, '
+      + 'not when it was made.</p></div>';
+    document.body.appendChild(footer);
+
+    const logout = document.getElementById('logoutButton');
+    if (logout) {
+      logout.addEventListener('click', async () => {
+        try { await apiPost('/api/logout', null, null, { silent: true, noRedirect: true }); } catch (e) { /* ignore */ }
+        Auth.clear();
+        location.href = 'index.html';
+      });
+      // Show the Verified Human Creator badge when the backend says the user has it.
+      apiGet('/api/me', null, { silent: true, noRedirect: true })
+        .then((me) => { if (me.hasBadge) document.getElementById('navBadge').hidden = false; })
+        .catch(() => { /* /api/me may not be implemented yet */ });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+})();
