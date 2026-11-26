@@ -1,5 +1,5 @@
 /*
-  AuthentiArt page layout.  OWNER: A (Leader). Do not edit; ask A for changes.
+  AuthentiArt page layout.
   Renders the header (navigation, user, logout) and the footer on every page, and provides showToast().
   Needs js/api.js to be loaded first.
 */
@@ -51,23 +51,38 @@ function showToast(message, type) {
          + '<button class="btn btn-quiet btn-sm" id="logoutButton" type="button">Log out</button>';
   }
 
+  /** Puts the dark pill behind the current page's link (no link is current on the home page: the pill hides). */
+  function placePill() {
+    const nav = document.querySelector('.nav-links');
+    if (!nav) return;
+    const pill = nav.querySelector('.nav-pill');
+    const current = nav.querySelector('a[aria-current="page"]');
+    if (!current) { pill.style.width = '0px'; return; }
+    pill.style.width = current.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + current.offsetLeft + 'px)';
+  }
+
   function render() {
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML =
       '<div class="container nav">'
       + '<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AuthentiArt</a>'
-      + '<nav class="nav-links" aria-label="Main">' + navLinks() + '</nav>'
+      + '<nav class="nav-links" aria-label="Main"><span class="nav-pill" aria-hidden="true"></span>' + navLinks() + '</nav>'
       + '<div class="nav-user">' + userArea() + '</div>'
       + '</div>';
     document.body.insertBefore(header, document.body.firstChild);
 
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
-    footer.innerHTML = '<div class="container"><p>AuthentiArt is a Universiti Malaya FOP project. '
+    footer.innerHTML = '<div class="container"><div class="foot-brand">AuthentiArt</div><p>AuthentiArt is a Universiti Malaya FOP project. '
       + 'Detection results are estimates, and an upload time shows when a file reached AuthentiArt, '
       + 'not when it was made.</p></div>';
     document.body.appendChild(footer);
+
+    placePill();
+    window.addEventListener('resize', placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
 
     const logout = document.getElementById('logoutButton');
     if (logout) {

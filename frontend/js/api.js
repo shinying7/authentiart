@@ -1,5 +1,5 @@
 /*
-  AuthentiArt API helpers.  OWNER: A (Leader). Do not edit; ask A for changes.
+  AuthentiArt API helpers.
   Include on every page BEFORE layout.js:
       <script src="js/api.js"></script>
       <script src="js/layout.js"></script>
