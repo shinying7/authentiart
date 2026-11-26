@@ -3,7 +3,7 @@ package authentiart.model;
 import authentiart.exception.AIServiceException;
 import authentiart.manager.AIDetector;
 
-/** Owner: A. An uploaded image (JPG, JPEG or PNG). */
+/* An uploaded image (JPG, JPEG or PNG). */
 public class PhotoItem extends MediaItem {
 
     public PhotoItem(String id, String creatorId, String originalName, String storedName,

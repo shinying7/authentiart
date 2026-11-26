@@ -4,13 +4,6 @@ import authentiart.exception.AIServiceException;
 import authentiart.manager.AIDetector;
 import authentiart.util.TextFile;
 
-/**
- * Owner: A. Abstract parent of every uploaded work (PhotoItem, VideoItem).
- * analyze(), getMediaType() and getDisplayInfo() are overridden in each subclass (polymorphism).
- *
- * media.txt line format (see docs/TEAM_GUIDE.md section 4):
- * TYPE|ID|CreatorID|OriginalName|StoredName|Hash|Declared|DetectedLabel|Confidence|Status|FinalLabel|Timestamp|TimesShown|TimesWrong
- */
 public abstract class MediaItem {
     protected String id;
     protected String creatorId;
@@ -22,7 +15,7 @@ public abstract class MediaItem {
     protected int confidence;        // 0 to 100
     protected String status;         // PENDING, VERIFIED, DISPUTED, REJECTED
     protected String finalLabel;     // HUMAN, AI, AI_ASSISTED, NONE
-    protected String timestamp;      // yyyy-MM-dd'T'HH:mm:ss, set by the system only
+    protected String timestamp;
     protected int timesShown;
     protected int timesWrong;
 

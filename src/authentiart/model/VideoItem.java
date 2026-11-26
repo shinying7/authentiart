@@ -3,7 +3,7 @@ package authentiart.model;
 import authentiart.exception.AIServiceException;
 import authentiart.manager.AIDetector;
 
-/** Owner: A. An uploaded video (MP4). It is analysed through frames captured in the browser. */
+/* An uploaded video (MP4). It is analysed through frames captured in the browser. */
 public class VideoItem extends MediaItem {
     private int frameCount;
 
