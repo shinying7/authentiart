@@ -24,11 +24,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
-/**
- * Owner: A. Starts the backend: creates the managers, loads the data, registers the routes and serves
- * the frontend files. Business logic never goes in this class; it belongs in the managers.
- * Run from the project root so the relative folders (data, frontend, uploads) are found.
- */
 public class ApiServer {
 
     public static void main(String[] args) throws IOException {
@@ -46,7 +41,7 @@ public class ApiServer {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(AppConfig.PORT), 0);
 
-        // Working example of a handler; copy this shape for real endpoints (see HttpUtil).
+        // Working example of a handler
         server.createContext("/api/ping", ex -> {
             try {
                 HttpUtil.sendJson(ex, 200, "{\"ok\":true,\"message\":\"AuthentiArt backend is running\","
@@ -63,7 +58,7 @@ public class ApiServer {
         new AdminRoutes(admin, users).register(server);
 
         server.createContext("/", new StaticHandler());
-        server.setExecutor(null);   // default single-thread executor: no thread-safety code needed
+        server.setExecutor(null);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             users.save();
@@ -76,7 +71,7 @@ public class ApiServer {
         System.out.println("AuthentiArt is running at http://localhost:" + AppConfig.PORT);
     }
 
-    /** Creates the working folders; on the very first run copies the sample data into data/ and uploads/. */
+    /* Creates the working folders; on the very first run copies the sample data into data/ and uploads/. */
     private static void prepareFolders() throws IOException {
         File data = new File(AppConfig.DATA_DIR);
         if (!data.exists()) {
@@ -113,7 +108,7 @@ public class ApiServer {
         }
     }
 
-    /** Serves the files of the frontend folder. Unknown /api/ paths answer a JSON 404. */
+    /* Serves the files of the frontend folder. Unknown /api/ paths answer a JSON 404. */
     private static class StaticHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange ex) throws IOException {
