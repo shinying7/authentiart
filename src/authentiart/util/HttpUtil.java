@@ -12,7 +12,7 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Owner: A. Helpers for reading requests and writing JSON/bytes responses.
+ * Helpers for reading requests and writing JSON/bytes responses.
  *
  * HANDLER PATTERN (everyone uses this shape; see /api/ping in ApiServer for a working example):
  *
@@ -29,8 +29,6 @@ import java.nio.charset.StandardCharsets;
  *   });
  */
 public class HttpUtil {
-    /** Largest request body accepted (a bit above the biggest allowed video). */
-    public static final int MAX_BODY_BYTES = 60 * 1024 * 1024;
 
     /** Reads the whole request body into an exact-length byte array. */
     public static byte[] readBody(HttpExchange ex) throws IOException, FileTooLargeException {
@@ -40,7 +38,7 @@ public class HttpUtil {
         int size = 0;
         int read;
         while ((read = in.read(chunk)) != -1) {
-            if (size + read > MAX_BODY_BYTES) {
+            if (size + read > AppConfig.MAX_BODY_BYTES) {
                 throw new FileTooLargeException("The uploaded data is too large.");
             }
             if (size + read > data.length) {
