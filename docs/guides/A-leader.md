@@ -67,7 +67,7 @@ For methods that return "a group of works" (`getByCreator` and similar): **count
 
 ### Other methods
 - `findByHash(hash)`: linear search over all works of any status. Used by B's Lookup.
-- `countVerifiedHumanBy(creatorId)`: count works with status VERIFIED and finalLabel HUMAN. The badge exists when this is 3 or more.
+- `countVerifiedHumanBy(creatorId)`: count works with status VERIFIED and finalLabel HUMAN. The badge exists when this is 7 or more.
 - `getReportText(id)`: builds the provenance certificate (file name, SHA-256, upload time, declared type, detection result, confidence, status, and the disclaimer "estimate only, not a guarantee"). Also write it to `certificates/<id>.txt`, so the video can show an output file being created.
 - `recordChallengeResult`: `timesShown++`; if the user was wrong `timesWrong++`; if `timesShown >= 5 && timesWrong * 100 / timesShown >= 70`, set the status back to DISPUTED.
 - `load()`: use `TextFile.readLines`, split each line with `split("\\|", -1)`, skip lines with the wrong number of fields, create `PhotoItem` or `VideoItem` according to `TYPE`.

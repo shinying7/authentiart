@@ -4,7 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/** Owner: A. SHA-256 helpers used for file fingerprints and password hashes. */
+/** SHA-256 helpers used for file fingerprints and password hashes. */
 public class HashUtil {
 
     public static String sha256Hex(byte[] data) {

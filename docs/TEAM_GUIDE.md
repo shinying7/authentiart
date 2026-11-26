@@ -103,7 +103,7 @@ Delimiter is always `|`. **Before writing any user-entered text (username, file 
 - The Challenge pool = works that are VERIFIED with finalLabel `HUMAN` or `AI`, **not uploaded by the current user**, and **not yet answered by the current user**.
 - Scoring: a correct answer scores `10 + 2 x (streak after this answer - 1)`; a wrong answer scores 0 and resets the streak. Example: three correct in a row = 10, 12, 14.
 - "Was the AI correct": `LIKELY_HUMAN` with `HUMAN`, or `LIKELY_AI` with `AI` counts as correct; everything else counts as incorrect. The AI result is the one **stored at upload time**, never recomputed.
-- Verified Human Creator badge: a Creator with **at least 3 works that are VERIFIED with finalLabel HUMAN** has the badge. It is computed live from `media.txt`, never stored.
+- Verified Human Creator badge: a Creator with **at least 7 works that are VERIFIED with finalLabel HUMAN** has the badge. It is computed live from `media.txt`, never stored.
 
 ### Final rule list for report section 1.3
 
@@ -121,7 +121,7 @@ Delimiter is always `|`. **Before writing any user-entered text (username, file 
 12. Users earn 10 points for each correct answer in the Human vs AI Challenge.
 13. From the second consecutive correct answer onward, users receive an additional 2 points for each answer in the winning streak (bonus = 2 x (streak - 1)).
 14. If a challenge item has been answered at least 5 times and at least 70% of the answers were wrong, it is returned to Disputed for administrative review.
-15. A Creator with at least 3 verified human-created works receives the Verified Human Creator badge.
+15. A Creator with at least 7 verified human-created works receives the Verified Human Creator badge.
 16. Any user can check a file with the Provenance Lookup. The system compares its SHA-256 hash with registered works and shows the earliest registered submission of an identical file.
 17. All user accounts, media records, challenge results, and scores must be stored in text files and reloaded when the system restarts.
 
@@ -141,7 +141,7 @@ MediaItem[] getByStatus(String status);
 MediaItem[] getGallery();                             // VERIFIED
 MediaItem[] getChallengePool();                       // VERIFIED and finalLabel HUMAN/AI
 int         countByCreator(String creatorId);
-int         countVerifiedHumanBy(String creatorId);   // VERIFIED and finalLabel HUMAN (badge = >= 3)
+int         countVerifiedHumanBy(String creatorId);   // VERIFIED and finalLabel HUMAN (badge = >= 7)
 MediaItem   findByHash(String hash);                  // any status; null if none
 void        applyReview(String mediaId, String decision);        // HUMAN|AI|REJECT
 MediaItem   addKnownItem(String adminId, String originalName, String label, byte[] data)

@@ -12,14 +12,18 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Owner: A. Plain-array text file helpers. No Collections are used:
+ * Plain-array text file helpers. No Collections are used:
  * the lines are kept in a String[] that grows by copying into a bigger array.
  */
 public class TextFile {
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 
-    /** Reads all non-empty lines. Returns an array of exactly the right length (empty if no file). */
+    /** Reads all non-empty lines. Returns an array of exactly the right length (empty if no file). 
+    * A missing file gives an empty array. If the file exists but cannot be read, an IOException is thrown;
+    * each manager's load() catches it and starts empty, and it skips any line that does not
+    * have the expected number of fields, so one corrupted line never crashes the program.
+    */
     public static String[] readLines(String path) throws IOException {
         Path file = Paths.get(path);
         if (!Files.exists(file)) {
@@ -56,13 +60,19 @@ public class TextFile {
             Files.createDirectories(file.getParent());
         }
         Path temp = Paths.get(path + ".tmp");
-        try (BufferedWriter writer = Files.newBufferedWriter(temp, StandardCharsets.UTF_8)) {
-            for (int i = 0; i < count; i++) {
-                writer.write(lines[i]);
-                writer.newLine();
+        try {
+            try (BufferedWriter writer = Files.newBufferedWriter(temp, StandardCharsets.UTF_8)) {
+                for (int i = 0; i < count; i++) {
+                    writer.write(lines[i]);
+                    writer.newLine();
+                }
             }
+            Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            // Do not leave a half-written temporary file behind. The old data file is untouched.
+            Files.deleteIfExists(temp);
+            throw e;
         }
-        Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
     }
 
     /** Replaces the file delimiter and line breaks so user text can never break the file format. */

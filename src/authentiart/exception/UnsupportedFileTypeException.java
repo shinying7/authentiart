@@ -1,6 +1,8 @@
 package authentiart.exception;
 
-/** Owner: A. Thrown when an uploaded file is not a JPG, JPEG, PNG or MP4 file. */
+/* Thrown by MediaManager.upload() when the file is not JPG, JPEG, PNG or MP4, is empty,
+ * or its content does not match its extension. Caught in MediaRoutes, which answers HTTP 400
+ * through HttpUtil.sendError(); the upload page shows the message. */
 public class UnsupportedFileTypeException extends AuthentiArtException {
     public UnsupportedFileTypeException(String message) {
         super(message);

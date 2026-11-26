@@ -50,7 +50,7 @@ private int sessionCount = 0;
 
 - The badge is **never stored**. It is computed live from the number of works that are VERIFIED with finalLabel HUMAN.
 - Provide `hasBadge` in `/api/me`. A's navbar and My Works page display it. A's `MediaSummary.creatorHasBadge` makes it show on Gallery cards (A computes it in `MediaRoutes` using `countVerifiedHumanBy`).
-- Test: a Creator with 2 verified human works has no badge; the third one gives the badge; a work sent back to DISPUTED removes it again.
+- Test: a Creator with 2 verified human works has no badge; the seventh one gives the badge; a work sent back to DISPUTED removes it again.
 
 ## 5. Provenance Lookup (core feature)
 

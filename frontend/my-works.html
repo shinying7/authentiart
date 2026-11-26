@@ -1,27 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My works - AuthentiArt</title>
+  <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('curtain-ready')},3000)}</script>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: A. Page styles: <link rel="stylesheet" href="css/pages/my-works.css"> -->
+  <link rel="stylesheet" href="css/pages/app.css">
 </head>
 <body>
-  <main class="container" id="app">
-    <section class="card placeholder">
+  <main class="container">
+    <div class="page-head">
       <h1>My works</h1>
-      <p class="muted">Placeholder. Owner: A. Replace this block with the creator's collection.</p>
-      <ul>
-        <li>Calls <code>GET /api/me</code> and <code>GET /api/media/mine</code>.</li>
-        <li>Card grid with thumbnail, status badge, detection label and upload time; filter by status.</li>
-        <li>Badge progress ("2 of 3 verified human works") or the Verified Human Creator badge.</li>
-        <li>"Download certificate" button: <code>/api/media/certificate?id=...</code>.</li>
-      </ul>
-    </section>
+      <p>Everything you have registered, with its status and detection report.</p>
+    </div>
+    <section id="summary" class="stat-row" aria-live="polite"></section>
+    <section id="works" aria-live="polite"><div class="spinner" role="status" aria-label="Loading"></div></section>
   </main>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/demo-loader.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: A. Page script: <script src="js/pages/my-works.js"></script> -->
+  <script src="js/ui.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/pages/my-works.js"></script>
 </body>
 </html>
