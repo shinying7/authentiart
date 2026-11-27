@@ -27,6 +27,7 @@ import java.nio.file.StandardCopyOption;
 public class ApiServer {
 
     public static void main(String[] args) throws IOException {
+        System.setProperty("java.awt.headless", "true");
         prepareFolders();
 
         AIDetector detector = new AIDetector();
@@ -35,6 +36,7 @@ public class ApiServer {
         ChallengeManager challenge = new ChallengeManager(media);
         AdminManager admin = new AdminManager(media);
 
+        media.setUserManager(users);
         users.load();
         media.load();
         challenge.load();
@@ -149,6 +151,7 @@ public class ApiServer {
             if (lower.endsWith(".svg")) return "image/svg+xml";
             if (lower.endsWith(".ico")) return "image/x-icon";
             if (lower.endsWith(".mp4")) return "video/mp4";
+            if (lower.endsWith(".woff2")) return "font/woff2";
             return "application/octet-stream";
         }
     }
