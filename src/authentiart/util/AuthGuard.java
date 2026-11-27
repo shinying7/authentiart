@@ -33,6 +33,6 @@ public class AuthGuard {
                 return user;
             }
         }
-        throw new UnauthorizedException("Your account is not allowed to do this.");
+        throw new UnauthorizedException("Your account is not allowed to do this.", 403);
     }
 }
