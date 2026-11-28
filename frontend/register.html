@@ -5,22 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register - AuthentiArt</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: B. Page styles: <link rel="stylesheet" href="css/pages/register.css"> -->
+  <link rel="stylesheet" href="css/pages/register.css">
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card placeholder">
+    <section class="card auth-card">
       <h1>Register</h1>
-      <p class="muted">Placeholder. Owner: B. Replace this block with the registration form.</p>
-      <ul>
-        <li>Fields: username, password, and two role cards (Creator, Viewer) that say what each role can do.</li>
-        <li>Calls <code>POST /api/register</code>, then sends the user to the login page.</li>
-        <li>Shows <code>DuplicateUsernameException</code> and <code>InvalidInputException</code> messages next to the form.</li>
-      </ul>
+      <p class="muted">Create your AuthentiArt account.</p>
+
+      <p id="auth-message" class="auth-message" role="alert"></p>
+
+      <form id="register-form" novalidate>
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" required>
+          <small class="muted">3 to 20 characters: letters, numbers and underscore.</small>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="auth-password-row">
+            <input type="password" id="password" autocomplete="new-password" required>
+            <button type="button" id="toggle-password">Show</button>
+          </div>
+          <small class="muted">At least 6 characters.</small>
+        </div>
+
+        <div class="auth-field">
+          <label>I want to join as</label>
+          <div class="role-cards">
+            <label class="role-card">
+              <input type="radio" name="role" value="CREATOR">
+              <strong>Creator</strong>
+              <small>Upload your works, read detection reports and earn a badge.</small>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="role" value="VIEWER">
+              <strong>Viewer</strong>
+              <small>Browse the gallery and play the Human vs AI Challenge.</small>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="register-button" class="auth-submit">Create account</button>
+      </form>
+
+      <p class="auth-hint">Already have an account? <a href="login.html">Log in</a></p>
     </section>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: B. Page script: <script src="js/pages/register.js"></script> -->
+  <script src="js/pages/register.js"></script>
 </body>
 </html>

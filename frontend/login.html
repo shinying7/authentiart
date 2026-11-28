@@ -5,22 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in - AuthentiArt</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: B. Page styles: <link rel="stylesheet" href="css/pages/login.css"> -->
+  <link rel="stylesheet" href="css/pages/login.css">
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card placeholder">
+    <section class="card auth-card">
       <h1>Log in</h1>
-      <p class="muted">Placeholder. Owner: B. Replace this block with the login form.</p>
-      <ul>
-        <li>Fields: username, password (with a show/hide button).</li>
-        <li>Calls <code>POST /api/login</code>, then <code>Auth.save(data)</code> and a redirect to the role's home page (or the <code>next</code> parameter).</li>
-        <li>Shows the server's message under the form when login fails.</li>
-      </ul>
+      <p class="muted">Welcome back to AuthentiArt.</p>
+
+      <p id="auth-message" class="auth-message" role="alert"></p>
+
+      <form id="login-form" novalidate>
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="auth-password-row">
+            <input type="password" id="password" autocomplete="current-password" required>
+            <button type="button" id="toggle-password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="login-button" class="auth-submit">Log in</button>
+      </form>
+
+      <p class="auth-hint">No account yet? <a href="register.html">Register</a></p>
     </section>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: B. Page script: <script src="js/pages/login.js"></script> -->
+  <script src="js/pages/login.js"></script>
 </body>
 </html>
