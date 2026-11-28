@@ -10,6 +10,8 @@
   const preview = document.getElementById('preview');
   const stepsList = document.getElementById('steps');
   const outcome = document.getElementById('outcome');
+  const plate = preview.closest('.up-plate');
+  const caption = document.getElementById('plateCaption');
   let chosen = null;
   let previewUrl = null;
 
@@ -27,6 +29,7 @@
     const isImage = ext === 'jpg' || ext === 'jpeg' || ext === 'png';
     if (!isImage && !isVideo) {
       chosen = null;
+      zone.classList.remove('has-file');
       submit.disabled = true;
       error.textContent = 'Only JPG, JPEG, PNG and MP4 files are accepted.';
       error.hidden = false;
@@ -42,6 +45,9 @@
     }
     chosen = file;
     submit.disabled = false;
+    zone.classList.add('has-file');
+    if (plate) plate.classList.add('has-file');
+    if (caption) caption.textContent = file.name + '  ·  ' + formatBytes(file.size);
     document.getElementById('dropTitle').textContent = file.name;
     document.getElementById('dropHint').textContent = formatBytes(file.size) + '. Click to choose another file.';
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -152,6 +158,7 @@
         showToast('Work registered.', 'success');
         form.reset();
         chosen = null;
+        zone.classList.remove('has-file');
         submit.disabled = true;
         document.getElementById('dropTitle').textContent = 'Drop an image or video here';
         document.getElementById('dropHint').textContent = 'or click to choose one. JPG, JPEG or PNG up to 10 MB, MP4 up to 50 MB.';

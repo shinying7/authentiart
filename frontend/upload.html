@@ -7,40 +7,66 @@
   <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('curtain-ready')},3000)}</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/app.css">
+  <link rel="stylesheet" href="css/pages/upload.css">
 </head>
 <body>
-  <main class="container">
-    <div class="page-head">
+  <main class="container up">
+    <div class="page-head up-head">
       <h1>Register a work</h1>
       <p>Upload an image or video, say how it was made, and get a timestamped record with a detection report.</p>
+      <ul class="up-gets" aria-label="What you receive">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Timestamp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M9.5 4 8 20M16 4l-1.5 16"/></svg>SHA-256 fingerprint</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M21 18H3"/></svg>Detection report</li>
+      </ul>
     </div>
-    <div class="split">
-      <form id="uploadForm" class="stack" novalidate>
-        <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Choose a file to upload">
-          <strong id="dropTitle">Drop an image or video here</strong>
-          <span class="muted" id="dropHint">or click to choose one. JPG, JPEG or PNG up to 10 MB, MP4 up to 50 MB.</span>
-        </div>
-        <input type="file" id="file" class="sr-only" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4">
 
-        <fieldset style="border:0;padding:0;margin:0">
-          <legend style="font-weight:600;margin-bottom:0.4rem">How was this work made?</legend>
-          <div class="choice-grid">
+    <div class="split up-split">
+      <form id="uploadForm" class="up-form" novalidate>
+        <section class="up-step">
+          <h2 class="up-step-title"><span class="up-num" aria-hidden="true">1</span>Choose your file</h2>
+          <div class="dropzone up-drop" id="drop" tabindex="0" role="button" aria-label="Choose a file to upload">
+            <i class="cm cm-tl" aria-hidden="true"></i><i class="cm cm-tr" aria-hidden="true"></i><i class="cm cm-bl" aria-hidden="true"></i><i class="cm cm-br" aria-hidden="true"></i>
+            <svg class="up-drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 33V12M15 20.5 24 12l9 8.5"/><path d="M9 30v6.5A2.5 2.5 0 0 0 11.5 39h25a2.5 2.5 0 0 0 2.5-2.5V30"/></svg>
+            <strong id="dropTitle">Drop an image or video here</strong>
+            <span class="muted" id="dropHint">or click to choose one. JPG, JPEG or PNG up to 10 MB, MP4 up to 50 MB.</span>
+          </div>
+          <input type="file" id="file" class="sr-only" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4">
+        </section>
+
+        <fieldset class="up-step up-fieldset">
+          <legend class="up-step-title"><span class="up-num" aria-hidden="true">2</span>How was this work made?</legend>
+          <div class="choice-grid up-choices">
             <label class="choice choice-human"><input type="radio" name="declared" value="HUMAN">
-              <strong>Human-made</strong><span>You made it yourself: a photo you took, or a drawing or painting you created.</span></label>
+              <span class="up-radio" aria-hidden="true"></span>
+              <span class="up-choice-body"><strong>Human-made</strong><span>You made it yourself: a photo you took, or a drawing or painting you created.</span></span>
+              <span class="up-dot up-dot-human" aria-hidden="true"></span></label>
             <label class="choice choice-ai"><input type="radio" name="declared" value="AI">
-              <strong>AI-generated</strong><span>An AI tool produced it from a prompt.</span></label>
-            <label class="choice"><input type="radio" name="declared" value="AI_ASSISTED">
-              <strong>AI-assisted</strong><span>You made it, using AI tools for part of the work.</span></label>
+              <span class="up-radio" aria-hidden="true"></span>
+              <span class="up-choice-body"><strong>AI-generated</strong><span>An AI tool produced it from a prompt.</span></span>
+              <span class="up-dot up-dot-ai" aria-hidden="true"></span></label>
+            <label class="choice choice-mix"><input type="radio" name="declared" value="AI_ASSISTED">
+              <span class="up-radio" aria-hidden="true"></span>
+              <span class="up-choice-body"><strong>AI-assisted</strong><span>You made it, using AI tools for part of the work.</span></span>
+              <span class="up-dot up-dot-mix" aria-hidden="true"></span></label>
           </div>
         </fieldset>
-        <p class="form-error" id="formError" role="alert" hidden></p>
-        <button class="btn btn-primary btn-lg" type="submit" id="submit" disabled>Register this work</button>
-        <p class="muted progress-note">Detection results are estimates. If your declaration does not match the result, or the result is uncertain, an administrator reviews the work before it is published.</p>
+
+        <section class="up-step">
+          <h2 class="up-step-title"><span class="up-num" aria-hidden="true">3</span>Register it</h2>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-lg up-submit" type="submit" id="submit" disabled>Register this work</button>
+          <p class="muted progress-note">Detection results are estimates. If your declaration does not match the result, or the result is uncertain, an administrator reviews the work before it is published.</p>
+        </section>
       </form>
 
-      <section class="stack" aria-live="polite">
-        <div class="preview" id="preview"><p class="preview-empty">A preview of your file appears here.</p></div>
-        <ul class="steps" id="steps" hidden></ul>
+      <section class="up-side" aria-live="polite">
+        <figure class="up-plate">
+          <i class="cm cm-tl" aria-hidden="true"></i><i class="cm cm-tr" aria-hidden="true"></i><i class="cm cm-bl" aria-hidden="true"></i><i class="cm cm-br" aria-hidden="true"></i>
+          <div class="preview up-preview" id="preview"><p class="preview-empty">A preview of your file appears here.</p></div>
+          <figcaption class="up-caption" id="plateCaption">No file chosen yet</figcaption>
+        </figure>
+        <ul class="steps up-steps" id="steps" hidden></ul>
         <div id="outcome"></div>
       </section>
     </div>
