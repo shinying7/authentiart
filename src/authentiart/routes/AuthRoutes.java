@@ -102,7 +102,7 @@ public class AuthRoutes {
                     mediaCount = media.countByCreator(user.getId());
                     verifiedHuman = media.countVerifiedHumanBy(user.getId());
                 }
-                boolean hasBadge = verifiedHuman >= 3;    // computed live, never stored
+                boolean hasBadge = media != null && media.hasBadge(user.getId());   // computed live, never stored
                 HttpUtil.sendJson(ex, 200,
                     "{\"ok\":true,\"userId\":" + HttpUtil.jsonString(user.getId())
                     + ",\"username\":" + HttpUtil.jsonString(user.getUsername())
