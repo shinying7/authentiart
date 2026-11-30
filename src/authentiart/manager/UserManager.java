@@ -20,12 +20,17 @@ import java.security.SecureRandom;
  * No Java Collections are used anywhere in this class.
  */
 public class UserManager {
+    /** A login token stops working this long after login (2 hours). */
+    private static final long TOKEN_LIFETIME_MS = 20L * 1000;
+
     private User[] users = new User[20];
     private int userCount = 0;
 
-    // Login sessions: tokens[i] belongs to the user with id tokenUserIds[i].
+    // Login sessions: tokens[i] belongs to the user with id tokenUserIds[i]
+    // and stops working when the clock passes tokenExpiry[i] (milliseconds).
     private String[] tokens = new String[50];
     private String[] tokenUserIds = new String[50];
+    private long[] tokenExpiry = new long[50];
     private int sessionCount = 0;
 
     private final SecureRandom random = new SecureRandom();
@@ -74,17 +79,23 @@ public class UserManager {
             throw new InvalidLoginException(message);
         }
 
+        removeExpiredSessions();                      // keep the arrays small
+
         String token = newToken();
-        if (sessionCount == tokens.length) {          // arrays full: grow both
+        if (sessionCount == tokens.length) {          // arrays full: grow all three
             String[] biggerTokens = new String[tokens.length * 2];
             String[] biggerIds = new String[tokenUserIds.length * 2];
+            long[] biggerExpiry = new long[tokenExpiry.length * 2];
             System.arraycopy(tokens, 0, biggerTokens, 0, sessionCount);
             System.arraycopy(tokenUserIds, 0, biggerIds, 0, sessionCount);
+            System.arraycopy(tokenExpiry, 0, biggerExpiry, 0, sessionCount);
             tokens = biggerTokens;
             tokenUserIds = biggerIds;
+            tokenExpiry = biggerExpiry;
         }
         tokens[sessionCount] = token;
         tokenUserIds[sessionCount] = user.getId();
+        tokenExpiry[sessionCount] = System.currentTimeMillis() + TOKEN_LIFETIME_MS;
         sessionCount++;
         return token;
     }
@@ -95,14 +106,7 @@ public class UserManager {
         }
         for (int i = 0; i < sessionCount; i++) {
             if (tokens[i].equals(token)) {
-                // shift every later element one place to the left
-                for (int j = i; j < sessionCount - 1; j++) {
-                    tokens[j] = tokens[j + 1];
-                    tokenUserIds[j] = tokenUserIds[j + 1];
-                }
-                sessionCount--;
-                tokens[sessionCount] = null;
-                tokenUserIds[sessionCount] = null;
+                removeSessionAt(i);
                 return;
             }
         }
@@ -112,6 +116,10 @@ public class UserManager {
         if (token != null) {
             for (int i = 0; i < sessionCount; i++) {
                 if (tokens[i].equals(token)) {
+                    if (System.currentTimeMillis() > tokenExpiry[i]) {
+                        removeSessionAt(i);
+                        throw new UnauthorizedException("Your session has expired. Please log in again.");
+                    }
                     User user = getById(tokenUserIds[i]);
                     if (user != null) {
                         return user;
@@ -196,6 +204,29 @@ public class UserManager {
 
     // ---------- private helpers ----------
 
+    /** Removes the session at position i and shifts every later element one place to the left. */
+    private void removeSessionAt(int i) {
+        for (int j = i; j < sessionCount - 1; j++) {
+            tokens[j] = tokens[j + 1];
+            tokenUserIds[j] = tokenUserIds[j + 1];
+            tokenExpiry[j] = tokenExpiry[j + 1];
+        }
+        sessionCount--;
+        tokens[sessionCount] = null;
+        tokenUserIds[sessionCount] = null;
+        tokenExpiry[sessionCount] = 0;
+    }
+
+    /** Deletes every session whose time is over. Goes backwards so the shifting is safe. */
+    private void removeExpiredSessions() {
+        long now = System.currentTimeMillis();
+        for (int i = sessionCount - 1; i >= 0; i--) {
+            if (now > tokenExpiry[i]) {
+                removeSessionAt(i);
+            }
+        }
+    }
+
     /** Reads one line of users.txt. A corrupted line is skipped, never a crash. */
     private void loadLine(String line) {
         String[] parts = line.split("\\|", -1);
@@ -238,7 +269,7 @@ public class UserManager {
         return false;
     }
 
-        private String newToken() {
+    private String newToken() {
         byte[] bytes = new byte[16];
         random.nextBytes(bytes);
         StringBuilder hex = new StringBuilder(32);
