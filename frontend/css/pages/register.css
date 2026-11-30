@@ -118,3 +118,20 @@
     grid-template-columns: 1fr;
   }
 }
+.strength {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.25);
+  overflow: hidden;
+}
+
+#strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width 0.2s, background 0.2s;
+}
+
+.hint-ok {
+  color: #3c9d5d;
+}

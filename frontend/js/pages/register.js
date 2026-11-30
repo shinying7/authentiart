@@ -17,6 +17,47 @@
     cards[i].querySelector('input').addEventListener('change', updateCards);
   }
   updateCards();
+  
+  // Live hints: the server still checks every rule; these only help the user.
+  const usernameInput = document.getElementById('username');
+  const usernameHint = document.getElementById('username-hint');
+  const passwordHint = document.getElementById('password-hint');
+  const strengthBar = document.getElementById('strength-bar');
+  const levels = [
+    { label: 'Too short', color: '#d9534f' },
+    { label: 'Weak', color: '#e0793a' },
+    { label: 'Fair', color: '#d9a62e' },
+    { label: 'Good', color: '#7aa63c' },
+    { label: 'Strong', color: '#3c9d5d' }
+  ];
+
+  usernameInput.addEventListener('input', function () {
+    const ok = /^[A-Za-z0-9_]{3,20}$/.test(usernameInput.value);
+    usernameHint.textContent = ok
+      ? 'Username looks good.'
+      : '3 to 20 characters: letters, numbers and underscore.';
+    usernameHint.classList.toggle('hint-ok', ok);
+  });
+
+  passwordInput.addEventListener('input', function () {
+    const p = passwordInput.value;
+    if (p.length === 0) {
+      passwordHint.textContent = 'At least 6 characters.';
+      strengthBar.style.width = '0';
+      return;
+    }
+    let level = 0;
+    if (p.length >= 6) {
+      level = 1;
+      if (p.length >= 10) level++;
+      if (/[A-Z]/.test(p) && /[a-z]/.test(p)) level++;
+      if (/[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p)) level++;
+    }
+    const info = levels[level];
+    passwordHint.textContent = 'Password strength: ' + info.label;
+    strengthBar.style.width = (level === 0 ? 15 : level * 25) + '%';
+    strengthBar.style.background = info.color;
+  });
 
   toggle.addEventListener('click', function () {
     const hidden = passwordInput.type === 'password';
