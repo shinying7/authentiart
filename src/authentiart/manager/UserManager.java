@@ -21,7 +21,7 @@ import java.security.SecureRandom;
  */
 public class UserManager {
     /** A login token stops working this long after login (2 hours). */
-    private static final long TOKEN_LIFETIME_MS = 20L * 1000;
+    private static final long TOKEN_LIFETIME_MS = 2L * 60 * 60 * 
 
     private User[] users = new User[20];
     private int userCount = 0;
