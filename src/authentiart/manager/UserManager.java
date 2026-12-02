@@ -21,7 +21,11 @@ import java.security.SecureRandom;
  */
 public class UserManager {
     /** A login token stops working this long after login (2 hours). */
-    private static final long TOKEN_LIFETIME_MS = 2L * 60 * 60 * 
+    private static final long TOKEN_LIFETIME_MS = 2L * 60 * 60 * 1000;
+
+    /** After this many wrong passwords in a row, the username is locked for a short time. */
+    private static final int MAX_FAILED_LOGINS = 5;
+    private static final long LOCK_TIME_MS = 60L * 1000;
 
     private User[] users = new User[20];
     private int userCount = 0;
@@ -32,6 +36,13 @@ public class UserManager {
     private String[] tokenUserIds = new String[50];
     private long[] tokenExpiry = new long[50];
     private int sessionCount = 0;
+
+    // Failed logins: failedNames[i] has failedCounts[i] wrong passwords in a row
+    // and is locked until lockedUntil[i] (0 means not locked).
+    private String[] failedNames = new String[20];
+    private int[] failedCounts = new int[20];
+    private long[] lockedUntil = new long[20];
+    private int failedEntryCount = 0;
 
     private final SecureRandom random = new SecureRandom();
 
@@ -70,13 +81,24 @@ public class UserManager {
         if (username == null || password == null) {
             throw new InvalidLoginException(message);
         }
+
+        checkNotLocked(username);
+
         User user = findByUsername(username);
         if (user == null) {
+            recordFailure(username);
             throw new InvalidLoginException(message);
         }
         String hash = HashUtil.sha256Hex(password + user.getUsername());
         if (!hash.equals(user.getPasswordHash())) {
+            recordFailure(username);
             throw new InvalidLoginException(message);
+        }
+
+        // Correct password: forget the earlier wrong attempts.
+        int failed = findFailedEntry(username);
+        if (failed >= 0) {
+            removeFailedEntry(failed);
         }
 
         removeExpiredSessions();                      // keep the arrays small
@@ -202,7 +224,76 @@ public class UserManager {
         }
     }
 
-    // ---------- private helpers ----------
+    // ---------- private helpers: failed logins ----------
+
+    /** Index of this username in the failed-login arrays, or -1. */
+    private int findFailedEntry(String username) {
+        for (int i = 0; i < failedEntryCount; i++) {
+            if (failedNames[i].equalsIgnoreCase(username)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** Removes one entry and shifts every later element one place to the left. */
+    private void removeFailedEntry(int i) {
+        for (int j = i; j < failedEntryCount - 1; j++) {
+            failedNames[j] = failedNames[j + 1];
+            failedCounts[j] = failedCounts[j + 1];
+            lockedUntil[j] = lockedUntil[j + 1];
+        }
+        failedEntryCount--;
+        failedNames[failedEntryCount] = null;
+        failedCounts[failedEntryCount] = 0;
+        lockedUntil[failedEntryCount] = 0;
+    }
+
+    /** Throws if this username is locked. A finished lock is cleared so counting starts again. */
+    private void checkNotLocked(String username) throws InvalidLoginException {
+        int i = findFailedEntry(username);
+        if (i < 0) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (lockedUntil[i] > now) {
+            long seconds = (lockedUntil[i] - now + 999) / 1000;
+            throw new InvalidLoginException(
+                "Too many failed attempts. Try again in " + seconds + " seconds.");
+        }
+        if (lockedUntil[i] != 0) {
+            removeFailedEntry(i);
+        }
+    }
+
+    /** Counts one more wrong password. Locks the username when the limit is reached. */
+    private void recordFailure(String username) {
+        int i = findFailedEntry(username);
+        if (i < 0) {
+            if (failedEntryCount == failedNames.length) {   // arrays full: grow all three
+                String[] biggerNames = new String[failedNames.length * 2];
+                int[] biggerCounts = new int[failedCounts.length * 2];
+                long[] biggerLocks = new long[lockedUntil.length * 2];
+                System.arraycopy(failedNames, 0, biggerNames, 0, failedEntryCount);
+                System.arraycopy(failedCounts, 0, biggerCounts, 0, failedEntryCount);
+                System.arraycopy(lockedUntil, 0, biggerLocks, 0, failedEntryCount);
+                failedNames = biggerNames;
+                failedCounts = biggerCounts;
+                lockedUntil = biggerLocks;
+            }
+            i = failedEntryCount;
+            failedNames[i] = username;
+            failedCounts[i] = 0;
+            lockedUntil[i] = 0;
+            failedEntryCount++;
+        }
+        failedCounts[i]++;
+        if (failedCounts[i] >= MAX_FAILED_LOGINS) {
+            lockedUntil[i] = System.currentTimeMillis() + LOCK_TIME_MS;
+        }
+    }
+
+    // ---------- private helpers: sessions ----------
 
     /** Removes the session at position i and shifts every later element one place to the left. */
     private void removeSessionAt(int i) {
@@ -226,6 +317,8 @@ public class UserManager {
             }
         }
     }
+
+    // ---------- private helpers: users ----------
 
     /** Reads one line of users.txt. A corrupted line is skipped, never a crash. */
     private void loadLine(String line) {
