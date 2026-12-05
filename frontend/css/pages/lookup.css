@@ -1,3 +1,91 @@
+.lookup-card {
+  max-width: 620px;
+  margin: 48px auto;
+  padding: 32px;
+}
+
+.lookup-card h1 {
+  margin-top: 0;
+}
+
+.drop-zone {
+  display: block;
+  padding: 40px 20px;
+  text-align: center;
+  border: 2px dashed rgba(128, 128, 128, 0.6);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.drop-zone.dragover {
+  border-color: #4f8cff;
+  background: rgba(79, 140, 255, 0.08);
+}
+
+.drop-zone strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+#file-name {
+  margin: 14px 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lookup-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lookup-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lookup-result {
+  display: none;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.lookup-result.show {
+  display: block;
+}
+
+.lookup-result.found {
+  border: 1px solid #3c9d5d;
+}
+
+.lookup-result.notfound {
+  border: 1px solid #8a8a8a;
+}
+
+.lookup-result.problem {
+  border: 1px solid #d9534f;
+  color: #d9534f;
+}
+
+.lookup-result h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.lookup-result p {
+  margin: 6px 0;
+}
+
+.lookup-note {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
 .file-info {
   display: flex;
   align-items: center;
