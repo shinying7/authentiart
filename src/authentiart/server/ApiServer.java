@@ -54,7 +54,7 @@ public class ApiServer {
             }
         });
 
-        new AuthRoutes(users).register(server);
+        new AuthRoutes(users, media).register(server);
         new LookupRoutes(media, users).register(server);
         new MediaRoutes(media, users, challenge).register(server);
         new ChallengeRoutes(challenge, media, users).register(server);

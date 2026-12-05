@@ -261,7 +261,7 @@ public class MediaRoutes {
         if (viewer == null) {
             return false;
         }
-        return isOwnerOrAdmin(viewer, item); //Testing only, after c done need to change back other code
+        return isOwnerOrAdmin(viewer, item) || challenge.hasAnswered(viewer.getId(), item.getId());
     }
 
     private String summaries(MediaItem[] items, User viewer) {
