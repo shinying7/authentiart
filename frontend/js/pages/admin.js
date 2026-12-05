@@ -362,13 +362,19 @@ async function loadCounts(){
     }
 }
 
+
 // -------- Statistics -------
 async function loadStats(){
 
     try{
-
         // request platform statistics from the java backend
         const s = await apiGet('/api/admin/stats', null, {silent: true});
+
+        // update the dashboard overview cards
+        document.getElementById('overviewUsers').textContent = s.users ?? 0;
+        document.getElementById('overviewWorks').textContent = s.media ?? 0;
+        document.getElementById('overviewDisputed').textContent = s.disputed ?? 0;
+        document.getElementById('overviewVerified').textContent = s.verified ?? 0;
 
         // define the statistics to display
         const cards = [
@@ -382,28 +388,114 @@ async function loadStats(){
             ['challengeAnswers', 'Challenge answers']
         ];
 
-        // generate a statistics card for each category
+        // generate the chart and statistics cards
         panels.stats.innerHTML = `
-        <div class="stat-cards">
-        ${cards.map(([key, label]) => `
-            <div class="stat-card">
-                <b>${Number(s[key]) || 0}</b>
-                <span>${escapeHtml(label)}</span>
+        <section class="admin-chart-section">
+            <div class="admin-chart-heading">
+                <div>
+                    <span class="admin-eyebrow">ARTWORK INSIGHTS</span>
+                    <h2>Platform Activity</h2>
+                    <p>A visual breakdown of artwork review statuses.</p>
+                </div>
             </div>
-        `).join('')}
+
+            <div class="admin-chart-card">
+
+                <div class="admin-chart-legend">
+                    <span><i class="legend-dot verified-dot"></i> Verified</span>
+                    <span><i class="legend-dot disputed-dot"></i> Disputed</span>
+                    <span><i class="legend-dot rejected-dot"></i> Rejected</span>
+                </div>
+
+                <div class="admin-chart">
+                    <div class="chart-bar-group">
+                        <div class="chart-bar-track">
+                            <div class="chart-bar verified-bar" id="chartVerified"></div>
+                        </div>
+                        <strong id="chartVerifiedValue">0</strong>
+                        <span>Verified</span>
+                    </div>
+
+                    <div class="chart-bar-group">
+                        <div class="chart-bar-track">
+                            <div class="chart-bar disputed-bar" id="chartDisputed"></div>
+                        </div>
+                        <strong id="chartDisputedValue">0</strong>
+                        <span>Disputed</span>
+                    </div>
+
+                    <div class="chart-bar-group">
+                        <div class="chart-bar-track">
+                            <div class="chart-bar rejected-bar" id="chartRejected"></div>
+                        </div>
+                        <strong id="chartRejectedValue">0</strong>
+                        <span>Rejected</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="stat-cards">
+            ${cards.map(([key, label]) => `
+                <div class="stat-card">
+                    <b>${Number(s[key]) || 0}</b>
+                    <span>${escapeHtml(label)}</span>
+                </div>
+            `).join('')}
         </div>
         `;
 
+        // update the visual statistics chart
+        const chartValues = [
+            {
+                id: 'chartVerified',
+                valueId: 'chartVerifiedValue',
+                value: s.verified ?? 0
+            },
+            {
+                id: 'chartDisputed',
+                valueId: 'chartDisputedValue',
+                value: s.disputed ?? 0
+            },
+            {
+                id: 'chartRejected',
+                valueId: 'chartRejectedValue',
+                value: s.rejected ?? 0
+            }
+        ];
+
+        // find the largest value to calculate relative bar heights
+        const maxValue = Math.max(
+            ...chartValues.map(item => Number(item.value) || 0),
+            1
+        );
+
+        // update each chart bar and its displayed number
+        chartValues.forEach(item => {
+            const bar = document.getElementById(item.id);
+            const value = document.getElementById(item.valueId);
+
+            if (bar && value) {
+                const number = Number(item.value) || 0;
+
+                bar.style.height = `${(number / maxValue) * 100}%`;
+                value.textContent = number;
+            }
+        });
+
     } catch (e){
 
-    // Display an error if the statistics cannot be retrieved
-    panels.stats.innerHTML = `
-    <div class="empty">
-        <h3>Could not load statistics</h3>
-        <p>${escapeHtml(e.message)}</p>
-    </div>
-    `;
+        // display an error if the statistics cannot be retrieved
+        panels.stats.innerHTML = `
+            <div class="empty">
+                <h3>Could not load statistics</h3>
+                <p>${escapeHtml(e.message)}</p>
+            </div>
+        `;
 
     }
-} loadQueue ();
+}
+
+loadQueue ();
+loadStats();
 })();
