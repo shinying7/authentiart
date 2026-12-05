@@ -5,23 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Challenge - AuthentiArt</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: D. Page styles: <link rel="stylesheet" href="css/pages/challenge.css"> -->
+    <link rel="stylesheet" href="css/pages/challenge.css">
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card placeholder">
-      <h1>Challenge</h1>
-      <p class="muted">Placeholder. Owner: D. Replace this block with the Human vs AI challenge.</p>
-      <ul>
-        <li>Requires login: call <code>Auth.requireLogin()</code> first.</li>
-        <li><code>GET /api/challenge/next</code>, then show the work with <code>mediaUrl(id)</code>. Use <code>.btn-human</code> and <code>.btn-ai</code> for the two answers.</li>
-        <li><code>POST /api/challenge/answer</code>, then reveal the result: your guess, the answer, what the detector said and who was right, points and streak.</li>
-        <li>When <code>empty</code> is true, show an empty state that tells the player what to do next.</li>
-      </ul>
-    </section>
+        <div class="challenge">
+      <div class="page-head">
+        <h1>Human or AI?</h1>
+        <p>Look at the work and make your guess. Then see if you beat the AI detector.</p>
+      </div>
+
+      <div class="scorebar">
+        <div><b id="score">0</b><span>Total score</span></div>
+        <div><b id="streak">0</b><span>Streak</span></div>
+        <div><b id="best">0</b><span>Best streak</span></div>
+      </div>
+
+      <section id="question">
+        <div class="stage" id="stage"><div class="spinner"></div></div>
+        <div class="answers">
+          <button class="btn btn-human btn-lg" id="btnHuman" type="button" disabled>Human-made</button>
+          <button class="btn btn-ai btn-lg" id="btnAi" type="button" disabled>AI-generated</button>
+        </div>
+      </section>
+
+      <section id="result" hidden></section>
+    </div>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: D. Page script: <script src="js/pages/challenge.js"></script> -->
+  <script src="js/pages/challenge.js"></script>
 </body>
 </html>

@@ -9,18 +9,25 @@
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card placeholder">
+        <div class="page-head">
       <h1>Leaderboard</h1>
-      <p class="muted">Placeholder. Owner: D. Replace this block with the rankings.</p>
-      <ul>
-        <li>Calls <code>GET /api/leaderboard</code>: top players plus <code>humanAccuracy</code> and <code>aiAccuracy</code>.</li>
-        <li>Show the humans versus AI accuracy comparison at the top, with <code>.meter-human</code> and <code>.meter-ai</code>.</li>
-        <li>Highlight the current player's row.</li>
-      </ul>
+      <p>Who has the best eye? Points: 10 for a correct answer, plus 2 for every answer in your streak.</p>
+    </div>
+
+    <section class="card stack" style="margin-bottom:2rem">
+      <h3>Humans vs AI: who guesses better?</h3>
+      <p>Humans: <b id="humanText">0%</b></p>
+      <div class="meter meter-human"><span id="humanBar"></span></div>
+      <p>AI detector: <b id="aiText">0%</b></p>
+      <div class="meter meter-ai"><span id="aiBar"></span></div>
+    </section>
+
+    <section id="board">
+      <div class="spinner"></div>
     </section>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: D. Page script: <script src="js/pages/leaderboard.js"></script> -->
+  <script src="js/pages/leaderboard.js"></script>
 </body>
 </html>

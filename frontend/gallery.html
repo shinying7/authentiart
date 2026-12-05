@@ -9,18 +9,32 @@
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card placeholder">
+        <div class="page-head">
       <h1>Gallery</h1>
-      <p class="muted">Placeholder. Owner: D. Replace this block with the public gallery.</p>
-      <ul>
-        <li>Calls <code>GET /api/gallery</code>; build cards with the <code>.tag</code> component.</li>
-        <li>Each card: thumbnail or video cover, creator name with the badge when <code>creatorHasBadge</code>, upload time, label, confidence.</li>
-        <li>Filters for photo and video; click a card to open <code>report.html?id=...</code>.</li>
-      </ul>
+      <p>Every work here has been verified. Click a work to see its report.</p>
+    </div>
+
+    <div class="row row-between" style="margin-bottom:1.5rem">
+      <div class="row">
+        <button class="btn btn-sm btn-primary" type="button" data-type="ALL">All</button>
+        <button class="btn btn-sm" type="button" data-type="PHOTO">Photos</button>
+        <button class="btn btn-sm" type="button" data-type="VIDEO">Videos</button>
+        <select id="labelFilter" aria-label="Filter by label">
+          <option value="ALL">All labels</option>
+          <option value="HUMAN">Human-made</option>
+          <option value="AI">AI-generated</option>
+          <option value="AI_ASSISTED">AI-assisted</option>
+        </select>
+      </div>
+      <span class="muted" id="count"></span>
+    </div>
+
+    <section class="grid grid-3" id="gallery">
+      <div class="spinner"></div>
     </section>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: D. Page script: <script src="js/pages/gallery.js"></script> -->
+  <script src="js/pages/gallery.js"></script>
 </body>
 </html>
