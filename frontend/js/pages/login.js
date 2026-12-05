@@ -5,6 +5,20 @@
   const toggle = document.getElementById('toggle-password');
   const passwordInput = document.getElementById('password');
 
+  // Already logged in: go straight to the home page.
+  // The token is checked with the server first, so an old token cannot trap the user here.
+  if (Auth.isLoggedIn()) {
+    apiGet('/api/me', {}, { silent: true, noRedirect: true })
+      .then(function () {
+        location.href = destinationFor(Auth.role());
+      })
+      .catch(function () {
+        Auth.clear();
+      });
+  }
+
+  // Put the cursor in the username box.
+  document.getElementById('username').focus();
   // Show a small notice if the user just registered.
   if (new URLSearchParams(location.search).get('registered') === '1') {
     showMessage('Account created. Please log in.', 'success');
