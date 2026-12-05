@@ -7,6 +7,7 @@
   <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('curtain-ready')},3000)}</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/app.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
 </head>
 <body>
   <main class="container">
@@ -14,6 +15,76 @@
       <h1>Administration</h1>
       <p>Review disputed works, add known-source works for the Challenge, and watch platform numbers.</p>
     </div>
+    <section class ="admin-overview">
+      <div class="admin-welcome">
+        <div class="admin-welcome-content">
+          <span class="admin-eyebrow">Your Creative Control Room</span>
+
+          <h2>Welcome, Admin</h2>
+
+          <p>
+            Every artwork tells a story.
+            Help keeps AuthentiArt creative, fair and authentic.
+          </p>
+
+          <div class="admin-welcome-tag">
+            <span class="admin-welcome-dot"></span>
+            Platform Overview
+          </div>
+        </div>
+
+        <div class="admin-welcome-decoration" aria-hidden="true">
+          <span class="welcome-shape welcome-shape-one"></span>
+          <span class="welcome-shape welcome-shape-two"></span><span class="welcome-sparkle">✦</span>
+          <span class="welcome-sparkle welcome-shape-two">✧</span>
+        </div>
+      </div>
+
+      <div class="admin-stat-grid">
+
+        <!--Total Users-->
+        <article class="admin-stat-card admin-stat-users">
+          <div class="admin-stat-top">
+            <span>Total Users</span>
+            <span class="admin-stat-icon">👤</span>
+          </div>
+          <strong id="overviewUsers">-</strong>
+          <small>Registered accounts</small>
+        </article>
+
+        <!--Total Works-->
+        <article class="admin-stat-card admin-stat-works">
+          <div class="admin-stat-top">
+            <span>Total Works</span>
+            <span class="admin-stat-icon">📋</span>
+          </div>
+          <strong id="overviewWorks">-</strong>
+          <small>Registered accounts</small>
+        </article>
+
+        <!--Disputed Works-->
+        <article class="admin-stat-card admin-stat-disputed">
+          <div class="admin-stat-top">
+            <span>Disputed Works</span>
+            <span class="admin-stat-icon">⚑</span>
+          </div>
+          <strong id="overviewDisputed">-</strong>
+          <small>Awaiting admin review</small>
+        </article> 
+
+        <!--Verified Works-->
+        <article class="admin-stat-card admin-stat-verified">
+          <div class="admin-stat-top">
+            <span>Verified Works</span>
+            <span class="admin-stat-icon">✓</span>
+          </div>
+          <strong id="overviewVerified">-</strong>
+          <small>Successfully reviewed</small>
+        </article>
+        
+      </div>
+    </section>
+
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="review" id="tab-review">Review queue <span class="badge badge-disputed" id="queueCount" hidden></span></button>
       <button role="tab" aria-selected="false" data-tab="pool" id="tab-pool">Challenge pool</button>
@@ -38,7 +109,10 @@
         <div class="card" id="poolCounts"></div>
       </div>
     </section>
-    <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden></section>
+    <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    </section>
+
+
   </main>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
