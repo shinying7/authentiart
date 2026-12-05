@@ -134,4 +134,14 @@
 
 .hint-ok {
   color: #3c9d5d;
+  .caps-warning {
+  display: block;
+  margin-top: 6px;
+  color: #d9a62e;
+  font-weight: 600;
+}
+
+.caps-warning[hidden] {
+  display: none;
+}
 }

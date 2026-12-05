@@ -23,7 +23,14 @@
   if (new URLSearchParams(location.search).get('registered') === '1') {
     showMessage('Account created. Please log in.', 'success');
   }
-
+  // Warn when Caps Lock is on while typing the password.
+  const capsWarning = document.getElementById('caps-warning');
+  passwordInput.addEventListener('keyup', function (event) {
+    capsWarning.hidden = !event.getModifierState('CapsLock');
+  });
+  passwordInput.addEventListener('blur', function () {
+    capsWarning.hidden = true;
+  });
   toggle.addEventListener('click', function () {
     const hidden = passwordInput.type === 'password';
     passwordInput.type = hidden ? 'text' : 'password';
