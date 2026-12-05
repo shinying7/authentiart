@@ -18,9 +18,17 @@
         <span class="muted">JPG, JPEG, PNG or MP4</span>
       </div>
       <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.mp4" hidden>
-      <p id="file-name"></p>
+
+      <div id="file-info" class="file-info" hidden>
+        <img id="file-preview" alt="Preview of the chosen file" hidden>
+        <div>
+          <strong id="file-name"></strong>
+          <span id="file-size" class="muted"></span>
+        </div>
+      </div>
 
       <button type="button" id="check-button" class="lookup-button" disabled>Check this file</button>
+      <button type="button" id="reset-button" class="lookup-secondary" hidden>Check another file</button>
 
       <div id="lookup-result" class="lookup-result" role="status"></div>
 
