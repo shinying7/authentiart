@@ -1,0 +1,27 @@
+/* Gallery page styles. OWNER: D. */
+
+.featured { margin-bottom: 2.5rem; text-align: center; }
+.carousel { display: flex; align-items: center; gap: 1rem; }
+.car-track { position: relative; flex: 1; height: 380px; overflow: hidden; }
+
+/* all cards sit in the middle; the classes move and resize them */
+.car-card {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 300px;
+  height: 320px;
+  margin-left: -150px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+  transition: transform 0.6s, opacity 0.6s;
+}
+.car-card img, .car-card video { width: 100%; height: 100%; object-fit: cover; }
+
+.car-card.is-center { transform: scale(1); opacity: 1; z-index: 2; }
+.car-card.is-left   { transform: translateX(-75%) scale(0.8); opacity: 0.5; z-index: 1; }
+.car-card.is-right  { transform: translateX(75%) scale(0.8); opacity: 0.5; z-index: 1; }
+.car-card.is-hidden { transform: scale(0.6); opacity: 0; }
+
+.car-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ddd; background: #fff; font-size: 1.5rem; cursor: pointer; }

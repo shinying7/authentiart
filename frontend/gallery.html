@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery - AuthentiArt</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: D. Page styles: <link rel="stylesheet" href="css/pages/gallery.css"> -->
+  <link rel="stylesheet" href="css/pages/gallery.css">
 </head>
 <body>
   <main class="container" id="app">
@@ -13,14 +13,21 @@
       <h1>Gallery</h1>
       <p>Every work here has been verified. Click a work to see its report.</p>
     </div>
-
+    <section class="featured" id="featured" hidden>
+      <h2>Featured works</h2>
+      <div class="carousel">
+        <button class="car-btn" id="prevBtn" type="button">&#8249;</button>
+        <div class="car-track" id="track"></div>
+        <button class="car-btn" id="nextBtn" type="button">&#8250;</button>
+      </div>
+    </section>
     <div class="row row-between" style="margin-bottom:1.5rem">
       <div class="row">
         <button class="btn btn-sm btn-primary" type="button" data-type="ALL">All</button>
         <button class="btn btn-sm" type="button" data-type="PHOTO">Photos</button>
         <button class="btn btn-sm" type="button" data-type="VIDEO">Videos</button>
         <select id="labelFilter" aria-label="Filter by label">
-          <option value="ALL">All labels</option>
+        <option value="ALL">All labels</option>
           <option value="HUMAN">Human-made</option>
           <option value="AI">AI-generated</option>
           <option value="AI_ASSISTED">AI-assisted</option>

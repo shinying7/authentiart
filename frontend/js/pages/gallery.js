@@ -11,6 +11,7 @@ async function loadGallery() {
     const data = await apiGet('/api/gallery');
     allItems = data.items;
     showGallery();
+    setupCarousel();
   } catch (e) {
     box.innerHTML = '<div class="empty"><h3>Could not load the gallery</h3><p>Check that the server is running, then reload.</p></div>';
   }
@@ -98,4 +99,44 @@ document.getElementById('labelFilter').addEventListener('change', function () {
   showGallery();
 });
 
+let current = 0;
+
+function setupCarousel() {
+  if (allItems.length < 2) {
+    return;   // a carousel needs at least 2 works
+  }
+  let html = '';
+  for (let i = 0; i < allItems.length && i < 6; i++) {
+    let media = '<img src="' + mediaUrl(allItems[i].id) + '">';
+    if (allItems[i].mediaType === 'VIDEO') {
+      media = '<video src="' + mediaUrl(allItems[i].id) + '" muted></video>';
+    }
+    html = html + '<a class="car-card" href="report.html?id=' + allItems[i].id + '">' + media + '</a>';
+  }
+  document.getElementById('track').innerHTML = html;
+  document.getElementById('featured').hidden = false;
+  document.getElementById('prevBtn').onclick = function () { showCard(current - 1); };
+  document.getElementById('nextBtn').onclick = function () { showCard(current + 1); };
+  setInterval(function () { showCard(current + 1); }, 4000);   // auto play
+  showCard(0);
+}
+
+
+function showCard(index) {
+  const cards = document.querySelectorAll('.car-card');
+  const n = cards.length;
+  current = (index + n) % n;
+  for (let i = 0; i < n; i++) {
+    const offset = (i - current + n) % n;
+    if (offset === 0) {
+      cards[i].className = 'car-card is-center';
+    } else if (offset === 1) {
+      cards[i].className = 'car-card is-right';
+    } else if (offset === n - 1) {
+      cards[i].className = 'car-card is-left';
+    } else {
+      cards[i].className = 'car-card is-hidden';
+    }
+  }
+}
 loadGallery();
