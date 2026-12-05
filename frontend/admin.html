@@ -1,27 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin - AuthentiArt</title>
+  <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-motion');setTimeout(function(){document.documentElement.classList.add('curtain-ready')},3000)}</script>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: C. Page styles: <link rel="stylesheet" href="css/pages/admin.css"> -->
+  <link rel="stylesheet" href="css/pages/app.css">
 </head>
 <body>
-  <main class="container" id="app">
-    <section class="card placeholder">
-      <h1>Admin</h1>
-      <p class="muted">Placeholder. Owner: C. Replace this block with the admin tools (admins only).</p>
-      <ul>
-        <li>Call <code>Auth.requireLogin(['ADMIN'])</code> first.</li>
-        <li>Review queue: <code>GET /api/admin/disputed</code>; buttons Human, AI and Reject call <code>POST /api/admin/review</code>.</li>
-        <li>Challenge pool: upload a known-source work with <code>POST /api/admin/addknown</code>.</li>
-        <li>Statistics: <code>GET /api/admin/stats</code>.</li>
-      </ul>
+  <main class="container">
+    <div class="page-head">
+      <h1>Administration</h1>
+      <p>Review disputed works, add known-source works for the Challenge, and watch platform numbers.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="review" id="tab-review">Review queue <span class="badge badge-disputed" id="queueCount" hidden></span></button>
+      <button role="tab" aria-selected="false" data-tab="pool" id="tab-pool">Challenge pool</button>
+      <button role="tab" aria-selected="false" data-tab="stats" id="tab-stats">Statistics</button>
+    </div>
+    <section id="panel-review" role="tabpanel" aria-labelledby="tab-review" aria-live="polite"></section>
+    <section id="panel-pool" role="tabpanel" aria-labelledby="tab-pool" hidden>
+      <div class="split">
+        <form id="poolForm" class="stack" novalidate>
+          <h2 style="font-size:var(--step-2)">Add a known-source work</h2>
+          <p class="muted">Use an image or video whose source you are sure about. It is verified immediately and becomes a Challenge question.</p>
+          <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Choose a file"><strong id="dropTitle">Drop a file here</strong><span class="muted" id="dropHint">or click to choose one</span></div>
+          <input type="file" id="file" class="sr-only" accept=".jpg,.jpeg,.png,.mp4">
+          <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:0.4rem">Its real source</legend>
+            <div class="choice-grid">
+              <label class="choice choice-human"><input type="radio" name="label" value="HUMAN"><strong>Human-made</strong><span>A real photo or an artwork you know a person made.</span></label>
+              <label class="choice choice-ai"><input type="radio" name="label" value="AI"><strong>AI-generated</strong><span>You generated it, or you know which tool did.</span></label>
+            </div></fieldset>
+          <p class="form-error" id="poolError" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" id="poolSubmit" disabled>Add to the pool</button>
+        </form>
+        <div class="card" id="poolCounts"></div>
+      </div>
     </section>
+    <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden></section>
   </main>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/demo-loader.js"></script>
   <script src="js/layout.js"></script>
-  <!-- OWNER: C. Page script: <script src="js/pages/admin.js"></script> -->
+  <script src="js/ui.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/pages/admin.js"></script>
 </body>
 </html>

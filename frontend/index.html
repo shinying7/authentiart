@@ -60,10 +60,25 @@
       </div>
     </section>
 
-    <p class="muted small-print">Detection results are estimates, not proof of origin. A timestamp shows when a file reached AuthentiArt, not when it was made.</p>
+        <section class="card stack" id="versus" style="margin-top:2.5rem">
+      <h3>Humans vs AI: who guesses better?</h3>
+      <p>Humans: <b id="humanText">0%</b></p>
+      <div class="meter meter-human"><span id="humanBar"></span></div>
+      <p>AI detector: <b id="aiText">0%</b></p>
+      <div class="meter meter-ai"><span id="aiBar"></span></div>
+    </section>
+
+    <section style="margin-top:2.5rem">
+      <div class="row row-between">
+        <h2>Recently verified</h2>
+        <a href="gallery.html">See the whole gallery</a>
+      </div>
+      <div class="grid grid-4" id="recent"><div class="spinner"></div></div>
+    </section><p class="muted small-print">Detection results are estimates, not proof of origin. A timestamp shows when a file reached AuthentiArt, not when it was made.</p>
   </main>
 
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/pages/index.js"></script>
 </body>
 </html>

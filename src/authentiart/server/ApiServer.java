@@ -35,6 +35,7 @@ public class ApiServer {
         MediaManager media = new MediaManager(detector);
         ChallengeManager challenge = new ChallengeManager(media);
         AdminManager admin = new AdminManager(media);
+        admin.setCollaborators(users, challenge);
 
         media.setUserManager(users);
         users.load();
@@ -57,7 +58,7 @@ public class ApiServer {
         new LookupRoutes(media, users).register(server);
         new MediaRoutes(media, users, challenge).register(server);
         new ChallengeRoutes(challenge, media, users).register(server);
-        new AdminRoutes(admin, users).register(server);
+        new AdminRoutes(admin, users, media).register(server);
 
         server.createContext("/", new StaticHandler());
         server.setExecutor(null);
