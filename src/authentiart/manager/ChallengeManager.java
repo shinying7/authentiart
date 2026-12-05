@@ -59,6 +59,17 @@ public class ChallengeManager {
         return eligible[randomIndex];
     }
 
+    /** True when this user already answered this work in the Challenge. */
+    public boolean hasAnswered(String userId, String mediaId) {
+        String searchText = userId + "|" + mediaId + "|";
+        for (int j = 0; j < answerCount; j++) {
+            if (answerLines[j].startsWith(searchText)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public AnswerResult submitAnswer(String userId, String mediaId, String guess)
             throws AlreadyAnsweredException, InvalidInputException {
        if (guess == null) {

@@ -1,7 +1,0 @@
-M001|35|15|21|false|Sample data. Camera-like proportions; no AI tool traces found.
-M002|40|10|19|false|Sample data. Natural variation in colour; no AI tool traces found.
-M003|30|20|23|false|Sample data. Typical phone image proportions.
-M004|70|85|80|false|Sample data. Square output size and overly smooth gradients.
-M005|65|90|82|false|Sample data. Smooth texture and an even lighting pattern.
-M006|60|75|70|false|Sample data. Repeating patterns typical of generated images.
-M007|65|80|75|false|Sample data. Declared human-made but detected as likely AI, so it waits for admin review.

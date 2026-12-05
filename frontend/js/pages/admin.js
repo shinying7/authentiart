@@ -127,7 +127,7 @@
             <div class ="row">
 
             <button class= "btn btn-human" type="button" data-decision="HUMAN">
-            Humean-made
+            Human-made
             </button>
 
             <button class="btn btn-ai" type="button" data-decision="AI">
