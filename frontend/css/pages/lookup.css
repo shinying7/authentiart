@@ -86,3 +86,52 @@
   font-size: 0.9rem;
   opacity: 0.85;
 }
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.file-info[hidden] {
+  display: none;
+}
+
+.file-info #file-name {
+  margin: 0;
+  text-align: left;
+  word-break: break-all;
+}
+
+#file-preview {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+#file-preview[hidden] {
+  display: none;
+}
+
+#file-size {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.lookup-secondary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 0.95rem;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lookup-secondary[hidden] {
+  display: none;
+}
