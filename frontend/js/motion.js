@@ -115,7 +115,7 @@
     const words = el.querySelectorAll('.w > span');
     if (!words.length) return;
     gsap.set(words, { yPercent: 118 });
-    const run = () => gsap.to(words, { yPercent: 0, duration: 1.25, stagger: 0.07, ease: EASE_OUT, delay: introLeft() });
+    const run = () => gsap.to(words, { yPercent: 0, duration: 0.95, stagger: 0.05, ease: EASE_OUT, delay: introLeft() });
     if (ST) ST.create({ trigger: el, start: 'top 92%', once: true, onEnter: run });
     else run();
   }
@@ -157,7 +157,7 @@
     if (visible.length === 0) return;
     gsap.set(visible, { autoAlpha: 0, y: 44 });
     const enter = (batch) => {
-      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.09, delay: introLeft(), ease: EASE_OUT, clearProps: 'transform,opacity,visibility' });
+      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.07, delay: introLeft(), ease: EASE_OUT, clearProps: 'transform,opacity,visibility' });
       batch.forEach((el) => {
         const img = el.querySelector && el.querySelector('.thumb img, .thumb video');
         if (img) gsap.fromTo(img, { scale: 1.28 }, { scale: 1, duration: 1.7, delay: introLeft() + 0.05, ease: EASE_OUT, clearProps: 'transform' });
@@ -292,12 +292,12 @@
     });
     nav.addEventListener('mouseleave', rest);
     nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) rest(); });
-    gsap.from('.site-header .nav', { y: -40, autoAlpha: 0, duration: 1.1, delay: introLeft() + 0.1, ease: EASE_OUT, clearProps: 'transform,opacity,visibility' });
+    gsap.fromTo('.site-header .nav', { y: -14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, delay: introLeft(), ease: EASE_OUT, clearProps: 'transform' });
   }
 
   function pageEnter() {
-    const rest = document.querySelectorAll('main .page-head > :not(h1), main .auth-aside > :not(h1)');
-    if (rest.length) gsap.from(rest, { y: 34, autoAlpha: 0, duration: 1.1, stagger: 0.1, delay: introLeft() + 0.25, ease: EASE_OUT, clearProps: 'transform,opacity,visibility' });
+    const rest = document.querySelectorAll('main .page-head > :not(h1), main .auth-aside > :not(h1), main .auth-card > :not(h1)');
+    if (rest.length) gsap.from(rest, { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.09, delay: introLeft() + 0.45, ease: EASE_OUT, clearProps: 'transform,opacity,visibility' });
   }
 
   // ---------- home: the specimen, aurora ----------
@@ -424,6 +424,7 @@
       setupMarquee();
       setupHow();
       decorate(document.querySelector('main') || document.body);
+      document.documentElement.classList.add('pm-ready');
       observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
       if (ST) {
         window.addEventListener('load', () => ST.refresh());
@@ -432,6 +433,7 @@
     } catch (e) {
       // Never leave the page hidden because an animation failed.
       document.documentElement.classList.remove('js-motion');
+      document.documentElement.classList.add('pm-ready');
       gsap.set(curtain, { display: 'none' });
       gsap.set('*', { clearProps: 'visibility,opacity' });
       console.error('Motion layer stopped:', e);
@@ -440,4 +442,98 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 0));
   else setTimeout(start, 0);
+})();
+
+/* ---------- premium layer: progress bar, hiding header, spotlight borders, image reveal, page transitions ---------- */
+(function () {
+  'use strict';
+  if (!window.Motion || !window.Motion.enabled) return;
+  const root = document.documentElement;
+  const lenis = window.Motion.lenis;
+
+  // Scroll progress hairline (transform only; page height is cached, never read while scrolling)
+  const bar = document.createElement('div');
+  bar.className = 'pm-progress';
+  document.body.appendChild(bar);
+  const header = document.querySelector('.site-header');
+  let maxScroll = 1, last = window.scrollY, hidden = false, ticking = false, curY = last;
+  function measure() { maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  function paint() {
+    ticking = false;
+    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, curY / maxScroll)) + ')';
+    if (header) {
+      const dy = curY - last;
+      let want = hidden;
+      if (curY < 160 || dy < -3) want = false;
+      else if (dy > 8) want = true;
+      if (want !== hidden) { hidden = want; header.classList.toggle('pm-hidden', hidden); }
+    }
+    last = curY;
+  }
+  function onScroll(y) { curY = y; if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  if (lenis) lenis.on('scroll', (e) => onScroll(e.scroll));
+  else window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
+  paint();
+
+  // Spotlight ring on cards only: rect cached on enter, one update per frame
+  const SPOT = '.card, .tag, .stat-card, .review-card';
+  let hot = null, rect = null, px = 0, py = 0, pending = false;
+  function spot() {
+    pending = false;
+    if (!hot || !rect) return;
+    hot.style.setProperty('--mx', (px - rect.left) + 'px');
+    hot.style.setProperty('--my', (py - rect.top) + 'px');
+  }
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = e.target.closest ? e.target.closest(SPOT) : null;
+    if (el !== hot) {
+      if (hot) hot.classList.remove('pm-hot');
+      hot = el;
+      if (el) { el.classList.add('pm-spot', 'pm-hot'); rect = el.getBoundingClientRect(); }
+    }
+    if (!el) return;
+    px = e.clientX; py = e.clientY;
+    if (!pending) { pending = true; requestAnimationFrame(spot); }
+  }, { passive: true });
+  window.addEventListener('scroll', () => { if (hot) rect = hot.getBoundingClientRect(); }, { passive: true });
+
+  // Thumbnails fade and settle in (opacity and transform only)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('pm-in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.1 }) : null;
+  function scanThumbs() {
+    if (!io) return;
+    document.querySelectorAll('.thumb:not(.pm-thumb)').forEach((t) => {
+      t.classList.add('pm-thumb');
+      io.observe(t);
+      setTimeout(() => t.classList.add('pm-in'), 3000);
+    });
+  }
+  scanThumbs();
+  let scanTimer = 0;
+  new MutationObserver(() => { clearTimeout(scanTimer); scanTimer = setTimeout(scanThumbs, 120); }).observe(document.body, { childList: true, subtree: true });
+
+  // Page transition: quick fade out, then follow the link
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.protocol !== location.protocol || url.host !== location.host) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
+    root.classList.add('pm-leaving');
+    setTimeout(() => { location.href = url.href; }, 260);
+  });
+  window.addEventListener('pageshow', () => root.classList.remove('pm-leaving'));
 })();
