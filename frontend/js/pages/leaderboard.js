@@ -17,7 +17,21 @@ async function loadLeaderboard() {
         + '<a class="btn btn-primary" href="challenge.html">Try the challenge</a></div>';
       return;
     }
-
+    // podium for the top 3, in the order 2nd, 1st, 3rd
+    const order = [1, 0, 2];
+    const medals = ['🥇', '🥈', '🥉'];
+    let podium = '';
+    for (let k = 0; k < order.length; k++) {
+      const p = data.top[order[k]];
+      if (p) {
+        podium = podium + '<div class="step step-' + (order[k] + 1) + '">'
+          + '<div class="medal">' + medals[order[k]] + '</div>'
+          + '<b>' + escapeHtml(p.username) + '</b>'
+          + '<span>' + p.totalScore + ' pts</span>'
+          + '<div class="block">' + (order[k] + 1) + '</div></div>';
+      }
+    }
+    document.getElementById('podium').innerHTML = podium;
     let rows = '';
     for (let i = 0; i < data.top.length; i++) {
       const p = data.top[i];
