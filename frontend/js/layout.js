@@ -101,3 +101,29 @@ function showToast(message, type) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
 })();
+
+/* Motion loader: pages that do not list the GSAP/Lenis/motion scripts themselves still get the shared motion layer. */
+(function () {
+  'use strict';
+  if (window.__motionLoading) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.__motionLoading = true;
+  const me = document.currentScript;
+  const base = me && me.src ? me.src.replace(/layout\.js(\?.*)?$/, '') : 'js/';
+  document.documentElement.classList.add('js-motion');
+  function boot() {
+    // Pages that list motion.js themselves load it after this file, so decide only once the whole page is parsed.
+    if (window.Motion || document.querySelector('script[src*="motion.js"]')) return;
+    const files = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/lenis.min.js', 'motion.js'];
+    (function next(i) {
+      if (i >= files.length) return;
+      const s = document.createElement('script');
+      s.src = base + files[i];
+      s.onload = () => next(i + 1);
+      s.onerror = () => { document.documentElement.classList.remove('js-motion'); };
+      document.head.appendChild(s);
+    })(0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
