@@ -1,0 +1,32 @@
+/* Leaderboard page styles. OWNER: D. */
+
+.page-head { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* Humans vs AI card */
+.versus { max-width: 40rem; margin: 0 auto 2.5rem; }
+.versus h3 { text-align: center; }
+
+/* podium for the top 3 */
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; margin-bottom: 2.5rem; }
+.step { width: 10rem; text-align: center; animation: rise 0.7s ease-out; }
+.step .medal { font-size: 2.6rem; }
+.step b { display: block; font-size: 1.1rem; }
+.step span { color: var(--muted); }
+.step .block { margin-top: 0.6rem; border-radius: 16px 16px 0 0; color: #fff; font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; padding-top: 0.8rem; }
+.step-1 .block { height: 9rem; background: linear-gradient(180deg, #ffc94d, #e8890c); }
+.step-2 .block { height: 6.5rem; background: linear-gradient(180deg, #d5dae1, #8d97a5); }
+.step-3 .block { height: 5rem; background: linear-gradient(180deg, #e8b48a, #b8723f); }
+
+/* the full table */
+#board .table { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+#board tbody tr { transition: transform 0.2s; }
+#board tbody tr:hover { transform: scale(1.01); }
+
+@keyframes rise {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .step { width: 6.5rem; }
+}

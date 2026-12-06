@@ -11,21 +11,21 @@
   <main class="container" id="app">
         <div class="challenge">
       <div class="page-head">
-        <h1>Human or AI?</h1>
+      <h1><span class="c-human">Human</span> or <span class="c-ai">AI</span>?</h1>
         <p>Look at the work and make your guess. Then see if you beat the AI detector.</p>
       </div>
 
       <div class="scorebar">
-        <div><b id="score">0</b><span>Total score</span></div>
-        <div><b id="streak">0</b><span>Streak</span></div>
-        <div><b id="best">0</b><span>Best streak</span></div>
+        <div><i>🏆</i><b id="score">0</b><span>Total score</span></div>
+        <div id="streakBox"><i>🔥</i><b id="streak">0</b><span>Streak</span></div>
+        <div><i>⭐</i><b id="best">0</b><span>Best streak</span></div>
       </div>
 
       <section id="question">
         <div class="stage" id="stage"><div class="spinner"></div></div>
         <div class="answers">
-          <button class="btn btn-human btn-lg" id="btnHuman" type="button" disabled>Human-made</button>
-          <button class="btn btn-ai btn-lg" id="btnAi" type="button" disabled>AI-generated</button>
+          <button class="btn btn-human btn-lg" id="btnHuman" type="button" disabled>🎨 Human-made</button>
+          <button class="btn btn-ai btn-lg" id="btnAi" type="button" disabled>🤖 AI-generated</button>
         </div>
       </section>
 

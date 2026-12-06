@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard - AuthentiArt</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- OWNER: D. Page styles: <link rel="stylesheet" href="css/pages/leaderboard.css"> -->
+  <link rel="stylesheet" href="css/pages/leaderboard.css">
 </head>
 <body>
   <main class="container" id="app">
         <div class="page-head">
-      <h1>Leaderboard</h1>
+        <h1>🏆 Leaderboard</h1>
       <p>Who has the best eye? Points: 10 for a correct answer, plus 2 for every answer in your streak.</p>
     </div>
 
-    <section class="card stack" style="margin-bottom:2rem">
+      <section class="card stack versus">
       <h3>Humans vs AI: who guesses better?</h3>
       <p>Humans: <b id="humanText">0%</b></p>
       <div class="meter meter-human"><span id="humanBar"></span></div>
@@ -22,7 +22,8 @@
       <div class="meter meter-ai"><span id="aiBar"></span></div>
     </section>
 
-    <section id="board">
+        <section class="podium" id="podium"></section>
+        <section id="board">
       <div class="spinner"></div>
     </section>
   </main>

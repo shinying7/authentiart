@@ -8,6 +8,7 @@ async function loadScore() {
     const me = await apiGet('/api/challenge/me');
     document.getElementById('score').textContent = me.totalScore;
     document.getElementById('streak').textContent = me.currentStreak;
+    document.getElementById('streakBox').classList.toggle('hot', me.currentStreak >= 2);
     document.getElementById('best').textContent = me.bestStreak;
   } catch (e) {
     // the error toast is already shown by api.js
@@ -76,9 +77,9 @@ function showResult(guess, r) {
 
   let title = '';
   if (r.correct) {
-    title = '<h2 class="good">Correct! +' + r.pointsEarned + '</h2>';
+   title = '<h2 class="good">🎉 Correct! +' + r.pointsEarned + '</h2>';
   } else {
-    title = '<h2 class="bad">Not this time</h2>';
+   title = '<h2 class="bad">😅 Not this time</h2>';;
   }
 
   let streakText = '';
@@ -110,6 +111,7 @@ function showResult(guess, r) {
   // update the numbers at the top
   document.getElementById('score').textContent = r.totalScore;
   document.getElementById('streak').textContent = r.streak;
+  document.getElementById('streakBox').classList.toggle('hot', r.streak >= 2);
   const best = document.getElementById('best');
   if (r.streak > Number(best.textContent)) {
     best.textContent = r.streak;

@@ -1,76 +1,61 @@
 /* Challenge page styles. OWNER: D. */
 
-.challenge { max-width: 44rem; margin: 0 auto; }
+.challenge { max-width: 46rem; margin: 0 auto; }
+.challenge .page-head { text-align: center; }
+.c-human { color: var(--human); }
+.c-ai { color: var(--ai); }
 
 /* score bar at the top */
-.scorebar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.scorebar div {
-  background: #fff;
-  border: 1px solid var(--rule-soft);
-  border-radius: 16px;
-  padding: 0.8rem 1rem;
-  text-align: center;
-}
-.scorebar b { display: block; font-size: 1.8rem; font-family: var(--font-display); }
+.scorebar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.scorebar div { background: #fff; border-radius: 18px; padding: 0.9rem; text-align: center; box-shadow: var(--shadow); transition: transform 0.3s; }
+.scorebar div:hover { transform: translateY(-4px); }
+.scorebar i { font-style: normal; font-size: 1.4rem; }
+.scorebar b { display: block; font-size: 2rem; font-family: var(--font-display); }
 .scorebar span { color: var(--muted); font-size: var(--step--1); }
+.scorebar .hot { background: linear-gradient(135deg, #fff3e0, #ffd9a8); animation: glow 1.2s infinite alternate; }
 
-/* the work in the middle */
-.stage {
-  background: var(--paper-deep);
-  border-radius: var(--radius);
-  overflow: hidden;
-  min-height: 18rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.stage img, .stage video { width: 100%; max-height: 28rem; object-fit: contain; }
+/* the work in the middle: a dark frame */
+.stage { background: var(--ink); border-radius: var(--radius); padding: 1rem; min-height: 20rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 60px -30px rgba(14, 18, 23, 0.6); }
+.stage img, .stage video { width: 100%; max-height: 28rem; object-fit: contain; border-radius: 14px; animation: popIn 0.5s ease-out; }
 
 /* the two big buttons */
-.answers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 1.2rem;
-}
-.answers .btn { width: 100%; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+.answers .btn { width: 100%; min-height: 4rem; font-size: 1.15rem; border-radius: 18px; transition: transform 0.2s; }
+.answers .btn:hover:not(:disabled) { transform: translateY(-4px) scale(1.03); }
 .answers .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* reveal: the card flips in */
-.result-card {
-  text-align: center;
-  animation: flipIn 0.6s ease-out;
-}
-.result-card.is-good { border-top: 6px solid #35c08f; }
-.result-card.is-bad { border-top: 6px solid #ff6a5e; }
+.result-card { text-align: center; animation: flipIn 0.6s ease-out; }
+.result-card.is-good { border-top: 8px solid #35c08f; background: linear-gradient(180deg, #e9fbf3, #fff 40%); }
+.result-card.is-bad { border-top: 8px solid #ff6a5e; background: linear-gradient(180deg, #fff0ee, #fff 40%); }
 .result-card h2 { font-size: var(--step-3); margin-bottom: 0.6rem; }
 .result-card .good { color: #0a7a52; }
 .result-card .bad { color: #b5332a; }
-.streak-text { font-weight: 700; color: var(--human); }
+.streak-text { font-weight: 700; color: var(--human); font-size: 1.2rem; }
+
+/* You vs AI */
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; margin: 1.5rem 0; }
+.vs-box { border-radius: 16px; padding: 1rem; }
+.vs-box:first-child { background: var(--human-bg); }
+.vs-box:last-child { background: var(--ai-bg); }
+.vs-box p { margin: 0.2rem 0; }
+.vs-mid { width: 3rem; height: 3rem; line-height: 3rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 800; }
 
 @keyframes flipIn {
   from { transform: perspective(800px) rotateY(90deg); opacity: 0; }
   to { transform: perspective(800px) rotateY(0deg); opacity: 1; }
 }
-
-/* You vs AI */
-.vs {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 1rem;
-  align-items: center;
-  margin: 1.5rem 0;
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
-.vs-box { background: var(--paper); border-radius: 16px; padding: 1rem; }
-.vs-box p { margin: 0.2rem 0; }
-.vs-mid { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--muted); }
+@keyframes glow {
+  from { box-shadow: 0 0 0 rgba(232, 137, 12, 0); }
+  to { box-shadow: 0 0 24px rgba(232, 137, 12, 0.6); }
+}
 
 @media (max-width: 600px) {
   .answers { grid-template-columns: 1fr; }
   .vs { grid-template-columns: 1fr; }
+  .vs-mid { margin: 0 auto; }
 }
