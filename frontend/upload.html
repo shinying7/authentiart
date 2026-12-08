@@ -12,6 +12,19 @@
 <body>
   <main class="container up">
     <div class="page-head up-head">
+      <div class="up-art" aria-hidden="true">
+        <svg viewBox="0 0 300 220" fill="none">
+          <rect x="30" y="18" width="190" height="150" rx="14" class="ua-card"/>
+          <rect x="46" y="34" width="70" height="56" rx="8" class="ua-photo"/>
+          <path d="M54 80l16-18 12 12 10-8 14 14" class="ua-img"/><circle cx="64" cy="48" r="5" class="ua-sun"/>
+          <path d="M132 40h72M132 56h56M132 72h64M46 112h158M46 128h110M46 144h84" class="ua-line"/>
+          <g class="ua-stamp"><circle cx="212" cy="156" r="40" class="ua-ring"/><circle cx="212" cy="156" r="32" class="ua-ring2"/>
+            <path d="M196 160c0-10 7-16 16-16s16 6 16 16M201 166c0-7 5-11 11-11s11 4 11 11M212 176v-4" class="ua-ridge"/></g>
+          <path d="M42 18v150" class="ua-beam"/>
+          <g class="ua-chip"><rect x="224" y="40" width="64" height="26" rx="13"/><circle cx="238" cy="53" r="4"/><path d="M248 53h28"/></g>
+        </svg>
+      </div>
+      <div class="up-head-copy">
       <h1>Register a work</h1>
       <p>Upload an image or video, say how it was made, and get a timestamped record with a detection report.</p>
       <ul class="up-gets" aria-label="What you receive">
@@ -19,6 +32,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M9.5 4 8 20M16 4l-1.5 16"/></svg>SHA-256 fingerprint</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M21 18H3"/></svg>Detection report</li>
       </ul>
+      </div>
     </div>
 
     <div class="split up-split">
@@ -63,7 +77,7 @@
       <section class="up-side" aria-live="polite">
         <figure class="up-plate">
           <i class="cm cm-tl" aria-hidden="true"></i><i class="cm cm-tr" aria-hidden="true"></i><i class="cm cm-bl" aria-hidden="true"></i><i class="cm cm-br" aria-hidden="true"></i>
-          <div class="preview up-preview" id="preview"><p class="preview-empty">A preview of your file appears here.</p></div>
+          <div class="preview up-preview" id="preview"><div class="preview-empty"><svg class="up-idle" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="46" class="ui-ring"/><path d="M36 70c0-16 11-26 24-26s24 10 24 26M43 78c0-11 8-18 17-18s17 7 17 18M50 86c0-6 4-10 10-10s10 4 10 10M60 100v-6" class="ui-ridge"/><path d="M20 60h80" class="ui-beam"/></svg><p>A preview of your file appears here.</p></div></div>
           <figcaption class="up-caption" id="plateCaption">No file chosen yet</figcaption>
         </figure>
         <ul class="steps up-steps" id="steps" hidden></ul>

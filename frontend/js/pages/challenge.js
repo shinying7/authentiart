@@ -77,9 +77,9 @@ function showResult(guess, r) {
 
   let title = '';
   if (r.correct) {
-   title = '<h2 class="good">🎉 Correct! +' + r.pointsEarned + '</h2>';
+   title = '<h2 class="good">Correct! +' + r.pointsEarned + '</h2>';
   } else {
-   title = '<h2 class="bad">😅 Not this time</h2>';;
+   title = '<h2 class="bad">Not this time</h2>';
   }
 
   let streakText = '';
@@ -90,13 +90,17 @@ function showResult(guess, r) {
   }
 
   const html = '<div class="card result-card ' + (r.correct ? 'is-good' : 'is-bad') + '">'
+    + '<div class="rc-top"><div class="rc-seal">' + (r.correct
+        ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>') + '</div><div>'
     + title
     + '<p>The answer is <span class="' + badgeClass(r.finalLabel) + '">' + escapeHtml(answerText) + '</span></p>'
     + streakText
+    + '</div></div>'
     + '<div class="vs">'
     + '<div class="vs-box"><h3>You</h3><p>' + escapeHtml(youSaid) + '</p><p>' + (r.correct ? 'Right' : 'Wrong') + '</p></div>'
     + '<div class="vs-mid">vs</div>'
-    + '<div class="vs-box"><h3>The AI</h3><p>' + escapeHtml(aiSaid) + ', ' + r.confidence + '%</p><p>' + (r.aiCorrect ? 'Right' : 'Wrong') + '</p></div>'
+    + '<div class="vs-box"><h3>The AI</h3><p>' + escapeHtml(aiSaid) + ', ' + r.confidence + '%</p><p>' + (r.aiCorrect ? 'Right' : 'Wrong') + '</p><div class="conf"><i data-w="' + Number(r.confidence) + '"></i></div></div>'
     + '</div>'
     + '<p class="muted">' + escapeHtml(r.explanation) + '</p>'
     + '<button class="btn btn-primary btn-lg" id="btnNext" type="button">Next work</button>'
@@ -106,6 +110,9 @@ function showResult(guess, r) {
   const box = document.getElementById('result');
   box.innerHTML = html;
   box.hidden = false;
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    box.querySelectorAll('.conf i').forEach(function (i) { i.style.width = i.dataset.w + '%'; });
+  }); });
   document.getElementById('btnNext').addEventListener('click', loadQuestion);
 
   // update the numbers at the top

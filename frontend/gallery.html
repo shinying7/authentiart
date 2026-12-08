@@ -9,23 +9,86 @@
 </head>
 <body>
   <main class="container" id="app">
-        <div class="page-head">
-      <h1>Gallery</h1>
-      <p>Every work here has been verified. Click a work to see its report.</p>
+        <div class="page-head g-head">
+      <div class="g-copy">
+        <h1>Gallery</h1>
+        <p>Every work here has been verified. Click a work to see its report.</p>
+        <ul class="g-points" aria-hidden="true">
+          <li><i class="dot-human"></i>Human-made</li>
+          <li><i class="dot-ai"></i>AI-generated</li>
+          <li><i class="dot-mix"></i>AI-assisted</li>
+        </ul>
+      </div>
+      <div class="g-art" aria-hidden="true">
+        <i class="g-orbit"></i>
+        <svg class="g-svg" viewBox="0 0 520 390" role="presentation" focusable="false">
+  <defs>
+    <clipPath id="gScreen"><rect x="78" y="48" width="364" height="224" rx="12"/></clipPath>
+    <clipPath id="gL"><rect x="0" y="0" width="300" height="400"/></clipPath>
+    <clipPath id="gR"><rect x="300" y="0" width="300" height="400"/></clipPath>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2457ff" stop-opacity="0"/><stop offset="1" stop-color="#2457ff" stop-opacity="0.35"/></linearGradient>
+  </defs>
+  <!-- stand -->
+  <path d="M232 292h56l12 52h-80z" fill="#e6e5df" stroke="#0e1217" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="190" y="340" width="140" height="16" rx="8" fill="#fff" stroke="#0e1217" stroke-width="2"/>
+  <!-- monitor -->
+  <rect x="60" y="30" width="400" height="262" rx="22" fill="#fff" stroke="#0e1217" stroke-width="2"/>
+  <rect x="78" y="48" width="364" height="224" rx="12" fill="#f4f3ee"/>
+  <g clip-path="url(#gScreen)">
+    <!-- work tiles -->
+    <rect x="94" y="64" width="150" height="192" rx="10" fill="#ece6d6"/>
+    <circle cx="150" cy="118" r="17" fill="#e8890c"/>
+    <path d="M94 214l36-38 24 22 30-34 60 48v44H94z" fill="#cfc7b2"/>
+    <path d="M94 214l36-38 24 22 30-34 60 48" fill="none" stroke="#0e1217" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="254" y="64" width="172" height="90" rx="10" fill="#0f3d2e"/>
+    <g fill="none" stroke="#9fe0b5" stroke-width="1.2" opacity="0.8"><circle cx="340" cy="109" r="10"/><circle cx="340" cy="109" r="20"/><circle cx="340" cy="109" r="30"/><circle cx="340" cy="109" r="40"/><ellipse cx="340" cy="109" rx="38" ry="14"/><ellipse cx="340" cy="109" rx="14" ry="38"/></g>
+    <rect x="254" y="164" width="82" height="92" rx="10" fill="#b9c4b2"/>
+    <ellipse cx="282" cy="196" rx="22" ry="16" fill="#e0a08a" opacity="0.9"/><ellipse cx="305" cy="222" rx="20" ry="14" fill="#7fa08f" opacity="0.9"/>
+    <rect x="344" y="164" width="82" height="92" rx="10" fill="#3a0d44"/>
+    <circle cx="372" cy="196" r="13" fill="#f2c230"/><circle cx="396" cy="214" r="17" fill="#e8403a"/><circle cx="378" cy="232" r="9" fill="#a54be0"/>
+    <!-- fingerprint scan over the screen -->
+    <rect x="78" y="48" width="364" height="224" fill="#f4f3ee" opacity="0.55"/>
+    <g fill="none" stroke-width="1.6" stroke-linecap="round" transform="translate(290 160) scale(1.5) translate(-300 -150)">
+      <g clip-path="url(#gL)" stroke="#e8890c"><ellipse cx="300" cy="150" rx="6.0" ry="7.7" stroke-dasharray="27.2 3.9 12.1 3.9" stroke-dashoffset="3.1"/><ellipse cx="300" cy="150" rx="11.2" ry="14.3" stroke-dasharray="57.5 5.2 13.0 5.2" stroke-dashoffset="40.9"/><ellipse cx="300" cy="150" rx="16.4" ry="21.0" stroke-dasharray="60.7 5.6 19.3 5.6" stroke-dashoffset="10.7"/><ellipse cx="300" cy="150" rx="21.6" ry="27.6" stroke-dasharray="104.0 8.0 27.1 8.0" stroke-dashoffset="34.7"/><ellipse cx="300" cy="150" rx="26.8" ry="34.3" stroke-dasharray="144.7 8.7 51.1 8.7" stroke-dashoffset="76.4"/><ellipse cx="300" cy="150" rx="32.0" ry="41.0" stroke-dasharray="204.9 3.3 74.0 3.3" stroke-dashoffset="66.6"/><ellipse cx="300" cy="150" rx="37.2" ry="47.6" stroke-dasharray="149.2 3.7 56.6 3.7" stroke-dashoffset="218.3"/><ellipse cx="300" cy="150" rx="42.4" ry="54.3" stroke-dasharray="174.5 6.5 84.7 6.5" stroke-dashoffset="113.5"/><ellipse cx="300" cy="150" rx="47.6" ry="60.9" stroke-dasharray="246.1 3.4 55.4 3.4" stroke-dashoffset="70.5"/><ellipse cx="300" cy="150" rx="52.8" ry="67.6" stroke-dasharray="293.1 5.6 80.8 5.6" stroke-dashoffset="222.3"/></g>
+      <g clip-path="url(#gR)" stroke="#2457ff"><ellipse cx="300" cy="150" rx="6.0" ry="7.7" stroke-dasharray="27.2 3.9 12.1 3.9" stroke-dashoffset="3.1"/><ellipse cx="300" cy="150" rx="11.2" ry="14.3" stroke-dasharray="57.5 5.2 13.0 5.2" stroke-dashoffset="40.9"/><ellipse cx="300" cy="150" rx="16.4" ry="21.0" stroke-dasharray="60.7 5.6 19.3 5.6" stroke-dashoffset="10.7"/><ellipse cx="300" cy="150" rx="21.6" ry="27.6" stroke-dasharray="104.0 8.0 27.1 8.0" stroke-dashoffset="34.7"/><ellipse cx="300" cy="150" rx="26.8" ry="34.3" stroke-dasharray="144.7 8.7 51.1 8.7" stroke-dashoffset="76.4"/><ellipse cx="300" cy="150" rx="32.0" ry="41.0" stroke-dasharray="204.9 3.3 74.0 3.3" stroke-dashoffset="66.6"/><ellipse cx="300" cy="150" rx="37.2" ry="47.6" stroke-dasharray="149.2 3.7 56.6 3.7" stroke-dashoffset="218.3"/><ellipse cx="300" cy="150" rx="42.4" ry="54.3" stroke-dasharray="174.5 6.5 84.7 6.5" stroke-dashoffset="113.5"/><ellipse cx="300" cy="150" rx="47.6" ry="60.9" stroke-dasharray="246.1 3.4 55.4 3.4" stroke-dashoffset="70.5"/><ellipse cx="300" cy="150" rx="52.8" ry="67.6" stroke-dasharray="293.1 5.6 80.8 5.6" stroke-dashoffset="222.3"/></g>
+    </g>
+    <g class="g-beam"><rect x="78" y="48" width="364" height="224" fill="url(#gBeam)"/><rect x="78" y="270" width="364" height="2" fill="#2457ff"/></g>
+  </g>
+  <rect x="60" y="30" width="400" height="262" rx="22" fill="none" stroke="#0e1217" stroke-width="2"/>
+  <circle cx="260" cy="282" r="3" fill="#0e1217" opacity="0.35"/>
+  <!-- magnifier -->
+  <g class="g-lens">
+    <circle cx="398" cy="238" r="42" fill="rgba(255,255,255,0.55)" stroke="#0e1217" stroke-width="5"/>
+    <path d="m428 270 40 44" stroke="#0e1217" stroke-width="10" stroke-linecap="round"/>
+    <path d="m380 238 14 14 26-30" fill="none" stroke="#146b3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+        <span class="g-chip g-chip-hash"><b>SHA-256</b> 9f2c71d0&hellip;b44e</span>
+        <span class="g-chip g-chip-result"><span class="g-ok"></span>Likely human<em>86%</em></span>
+        <span class="g-chip g-chip-bars"><i style="--h:46%"></i><i style="--h:72%"></i><i style="--h:38%"></i><i style="--h:88%"></i><i style="--h:60%"></i></span>
+      </div>
     </div>
     <section class="featured" id="featured" hidden>
       <h2>Featured works</h2>
-      <div class="carousel">
+      <div class="carousel" id="carousel">
         <button class="car-btn" id="prevBtn" type="button">&#8249;</button>
         <div class="car-track" id="track"></div>
         <button class="car-btn" id="nextBtn" type="button">&#8250;</button>
       </div>
+      <div class="car-info" aria-live="polite">
+        <h3 id="carName"></h3>
+        <p class="muted" id="carMeta"></p>
+        <div class="car-dots" id="carDots"></div>
+      </div>
     </section>
     <div class="row row-between" style="margin-bottom:1.5rem">
       <div class="row">
-        <button class="btn btn-sm btn-primary" type="button" data-type="ALL">All</button>
-        <button class="btn btn-sm" type="button" data-type="PHOTO">Photos</button>
-        <button class="btn btn-sm" type="button" data-type="VIDEO">Videos</button>
+        <div class="seg" id="seg">
+          <i class="seg-pill" aria-hidden="true"></i>
+          <button class="seg-btn btn-primary" type="button" data-type="ALL">All</button>
+          <button class="seg-btn" type="button" data-type="PHOTO">Photos</button>
+          <button class="seg-btn" type="button" data-type="VIDEO">Videos</button>
+        </div>
         <select id="labelFilter" aria-label="Filter by label">
         <option value="ALL">All labels</option>
           <option value="HUMAN">Human-made</option>

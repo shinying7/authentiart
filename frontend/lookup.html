@@ -9,34 +9,59 @@
 </head>
 <body>
   <main class="container" id="app">
-    <section class="card lookup-card">
-      <h1>Provenance Lookup</h1>
-      <p class="muted">Check whether an identical file is already registered. No login needed.</p>
-
-      <div id="drop-zone" class="drop-zone" tabindex="0" role="button">
-        <strong>Drop a file here, or click to choose one</strong>
-        <span class="muted">JPG, JPEG, PNG or MP4</span>
-      </div>
-      <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.mp4" hidden>
-
-      <div id="file-info" class="file-info" hidden>
-        <img id="file-preview" alt="Preview of the chosen file" hidden>
-        <div>
-          <strong id="file-name"></strong>
-          <span id="file-size" class="muted"></span>
+    <div class="lk-wrap">
+      <aside class="lk-aside">
+        <h1>Provenance Lookup</h1>
+        <p class="lk-lead">Check whether an identical file is already registered. No login needed.</p>
+        <div class="lk-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150" fill="none">
+            <rect x="10" y="30" width="78" height="96" rx="10" class="la-file"/>
+            <path d="M28 98l16-18 12 12 10-8 12 14" class="la-img"/><circle cx="40" cy="55" r="6" class="la-sun"/>
+            <path d="M92 78h44" class="la-flow"/>
+            <g class="la-fp">
+              <circle cx="168" cy="78" r="30" class="la-ring"/>
+              <path d="M148 84c0-12 9-20 20-20s20 8 20 20M154 90c0-8 6-14 14-14s14 6 14 14M160 96c0-4 3-8 8-8s8 4 8 8M168 108v-6" class="la-ridge"/>
+              <path d="M138 78h60" class="la-beam"/>
+            </g>
+            <path d="M204 78h40" class="la-flow"/>
+            <rect x="244" y="30" width="66" height="96" rx="10" class="la-db"/>
+            <path d="M256 54h42M256 72h42M256 90h30" class="la-line"/><circle cx="296" cy="108" r="7" class="la-ok"/>
+          </svg>
         </div>
-      </div>
+        <ol class="lk-steps">
+          <li><b>Fingerprint</b><span>Your file is turned into a unique SHA-256 hash in the server. Nothing is published.</span></li>
+          <li><b>Compare</b><span>The hash is checked against every registered file.</span></li>
+          <li><b>Result</b><span>You see who registered it first, and when.</span></li>
+        </ol>
+      </aside>
 
-      <button type="button" id="check-button" class="lookup-button" disabled>Check this file</button>
-      <button type="button" id="reset-button" class="lookup-secondary" hidden>Check another file</button>
+      <section class="card lookup-card">
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button">
+          <svg class="dz-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V12M16 20l8-8 8 8M10 34v4a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-4"/></svg>
+          <strong>Drop a file here, or click to choose one</strong>
+          <span class="muted">JPG, JPEG, PNG or MP4</span>
+        </div>
+        <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.mp4" hidden>
 
-      <div id="lookup-result" class="lookup-result" role="status"></div>
+        <div id="file-info" class="file-info" hidden>
+          <img id="file-preview" alt="Preview of the chosen file" hidden>
+          <div>
+            <strong id="file-name"></strong>
+            <span id="file-size" class="muted"></span>
+          </div>
+        </div>
 
-      <p class="lookup-note muted">
-        Lookup only matches identical files. Cropped, edited or re-compressed copies will not match.
-        A timestamp shows when the file was uploaded to AuthentiArt, not when it was created.
-      </p>
-    </section>
+        <button type="button" id="check-button" class="lookup-button" disabled>Check this file</button>
+        <button type="button" id="reset-button" class="lookup-secondary" hidden>Check another file</button>
+
+        <div id="lookup-result" class="lookup-result" role="status"></div>
+
+        <p class="lookup-note muted">
+          Lookup only matches identical files. Cropped, edited or re-compressed copies will not match.
+          A timestamp shows when the file was uploaded to AuthentiArt, not when it was created.
+        </p>
+      </section>
+    </div>
   </main>
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>

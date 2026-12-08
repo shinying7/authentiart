@@ -101,6 +101,7 @@
     hideResult();
     button.disabled = true;
     button.textContent = 'Checking...';
+    document.body.classList.add('lk-checking');
     try {
       // The file itself is the request body. No login is needed.
       const data = await apiPost('/api/lookup', {}, chosen, { silent: true, noRedirect: true });
@@ -112,6 +113,7 @@
     } catch (e) {
       showProblem(e.message);
     }
+    document.body.classList.remove('lk-checking');
     button.disabled = false;
     button.textContent = 'Check this file';
     resetButton.hidden = false;
@@ -121,18 +123,18 @@
     const status = Labels.status[data.status] || data.status;
     result.className = 'lookup-result show found';
     result.innerHTML =
-      '<h2>Record found</h2>' +
+      '<span class="lr-seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="lr-body"><h2>Record found</h2>' +
       '<p>First registered by <strong>' + escapeHtml(data.creatorName) + '</strong> on ' +
       escapeHtml(formatTime(data.timestamp)) + '.</p>' +
       '<p>Record: ' + escapeHtml(data.mediaId) + ' &middot; Status: ' +
-      '<span class="' + badgeClass(data.status) + '">' + escapeHtml(status) + '</span></p>';
+      '<span class="' + badgeClass(data.status) + '">' + escapeHtml(status) + '</span></p></div>';
   }
 
   function showNotFound() {
     result.className = 'lookup-result show notfound';
     result.innerHTML =
-      '<h2>No record of this exact file</h2>' +
-      '<p>No identical file has been registered on AuthentiArt.</p>';
+      '<span class="lr-seal"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></span><div class="lr-body"><h2>No record of this exact file</h2>' +
+      '<p>No identical file has been registered on AuthentiArt.</p></div>';
   }
 
   function showProblem(text) {

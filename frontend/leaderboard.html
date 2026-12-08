@@ -9,24 +9,47 @@
 </head>
 <body>
   <main class="container" id="app">
-        <div class="page-head">
-        <h1>🏆 Leaderboard</h1>
-      <p>Who has the best eye? Points: 10 for a correct answer, plus 2 for every answer in your streak.</p>
+    <div class="page-head lb-head">
+      <div class="lb-copy">
+        <h1>Leaderboard</h1>
+        <p>Who has the best eye? Points: 10 for a correct answer, plus 2 for every answer in your streak.</p>
+      </div>
+      <section class="lb-versus" aria-label="Humans versus AI">
+        <h3>Humans vs AI: who guesses better?</h3>
+        <div class="vs-line"><span>Humans</span><b id="humanText">0%</b></div>
+        <div class="meter meter-human"><span id="humanBar"></span></div>
+        <div class="vs-line"><span>AI detector</span><b id="aiText">0%</b></div>
+        <div class="meter meter-ai"><span id="aiBar"></span></div>
+      </section>
     </div>
 
-      <section class="card stack versus">
-      <h3>Humans vs AI: who guesses better?</h3>
-      <p>Humans: <b id="humanText">0%</b></p>
-      <div class="meter meter-human"><span id="humanBar"></span></div>
-      <p>AI detector: <b id="aiText">0%</b></p>
-      <div class="meter meter-ai"><span id="aiBar"></span></div>
-    </section>
+    <section class="podium" id="podium"></section>
 
-        <section class="podium" id="podium"></section>
-        <section id="board">
+    <section class="me-card" id="meCard" hidden></section>
+
+    <section id="board">
       <div class="spinner"></div>
     </section>
   </main>
+
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close></div>
+    <div class="share-sheet" role="dialog" aria-modal="true" aria-label="Share your rank">
+      <button class="share-x" type="button" data-close aria-label="Close">&times;</button>
+      <div class="share-preview"><canvas id="shareCanvas" width="1080" height="1350"></canvas></div>
+      <div class="share-side">
+        <h3>Show off your rank</h3>
+        <p class="muted">Post this card to your Instagram story or feed and challenge your friends.</p>
+        <div class="share-actions">
+          <button class="btn btn-primary" type="button" id="shareNative">Share to Instagram</button>
+          <button class="btn" type="button" id="shareDownload">Download image</button>
+          <button class="btn" type="button" id="shareCopy">Copy caption + link</button>
+        </div>
+        <p class="muted share-hint" id="shareHint"></p>
+      </div>
+    </div>
+  </div>
+
   <script src="js/api.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/pages/leaderboard.js"></script>

@@ -7,6 +7,8 @@
   const BADGE_TARGET = 7;   // same number as MediaManager.BADGE_THRESHOLD
 
   let items = [];
+  let allItems = [];
+  let filter = 'ALL';
   let active = -1;          // index of the lit work (changes as soon as the carousel crosses halfway)
   let cards = [];
   let thumbs = [];
@@ -20,15 +22,40 @@
     try {
       const [me, list] = await Promise.all([apiGet('/api/me'), apiGet('/api/media/mine')]);
       renderSummary(me);
-      items = list.items;
+      allItems = list.items;
+      items = allItems;
       if (items.length === 0) {
-        works.innerHTML = '<div class="mw-empty"><h3>No works yet</h3><p>Register your first image or video to get a timestamped record.</p><a class="btn btn-primary" href="upload.html">Register a work</a></div>';
+        works.innerHTML = '<div class="mw-empty"><svg class="mw-empty-art" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="46" class="me-ring"/><path d="M36 70c0-16 11-26 24-26s24 10 24 26M43 78c0-11 8-18 17-18s17 7 17 18M50 86c0-6 4-10 10-10s10 4 10 10M60 100v-6" class="me-ridge"/><path d="M20 60h80" class="me-beam"/></svg><h3>No works yet</h3><p>Register your first image or video to get a timestamped record.</p><a class="btn btn-primary" href="upload.html">Register a work</a></div>';
         return;
       }
+      renderFilter();
       renderStage();
     } catch (e) {
       works.innerHTML = '<div class="mw-empty"><h3>Could not load your works</h3><p>Check that the backend is running, then reload.</p></div>';
     }
+  }
+
+  // ---------- status filter ----------
+  function renderFilter() {
+    const bar = document.getElementById('mwFilter');
+    const order = ['VERIFIED', 'PENDING', 'DISPUTED', 'REJECTED'];
+    const counts = {};
+    allItems.forEach((it) => { counts[it.status] = (counts[it.status] || 0) + 1; });
+    const present = order.filter((s) => counts[s]);
+    if (present.length < 2) { bar.hidden = true; return; }
+    bar.innerHTML = '<button type="button" class="mw-f is-on" data-f="ALL">All <small>' + allItems.length + '</small></button>'
+      + present.map((s) => '<button type="button" class="mw-f mw-s-' + s + '" data-f="' + s + '"><i></i>' + escapeHtml(Labels.status[s] || s) + ' <small>' + counts[s] + '</small></button>').join('');
+    bar.hidden = false;
+    bar.querySelectorAll('.mw-f').forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.f)));
+  }
+
+  function applyFilter(f) {
+    if (f === filter) return;
+    filter = f;
+    document.querySelectorAll('#mwFilter .mw-f').forEach((b) => b.classList.toggle('is-on', b.dataset.f === f));
+    items = f === 'ALL' ? allItems : allItems.filter((it) => it.status === f);
+    active = -1;
+    renderStage();
   }
 
   // ---------- stats: big numerals + a segmented badge ring ----------
