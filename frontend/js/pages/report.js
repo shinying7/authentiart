@@ -29,8 +29,7 @@
         + '<div><small>Detected by the system</small><span class="' + badgeClass(item.detectedLabel) + '">' + escapeHtml(Labels.detected[item.detectedLabel] || item.detectedLabel) + '</span></div></div>'
         + '<p style="margin-bottom:0.3rem"><strong>Confidence in this label: ' + conf + '%</strong> <span class="muted">(an estimate)</span></p>'
         + '<div class="meter ' + (item.detectedLabel === 'LIKELY_AI' ? 'meter-ai' : item.detectedLabel === 'LIKELY_HUMAN' ? 'meter-human' : '') + '" role="img" aria-label="' + conf + ' percent confidence"><span style="--value:' + conf + '%"></span></div>'
-        + '<h3 style="margin-top:1.5rem">How the score was made</h3>'
-        + scoreLine('AI service', item.aiScore, 'meter-ai')
+        + '<h3 style="margin-top:1.5rem">How the score was made</h3>' + (item.usedFallback ? '<div class="score-line"><span>AI service</span><b>Unavailable</b></div>': scoreLine('AI service', item.aiScore, 'meter-ai'))
         + scoreLine('Heuristic checks', item.heuristicScore, 'meter-ai')
         + scoreLine('Combined chance of AI', item.aiProbability, 'meter-ai')
         + '<p class="muted progress-note">Scores show the estimated chance that the work is AI-generated. The combined score weighs the AI service at 70% and the heuristic checks at 30%. At or below 35 is "likely human", at or above 65 is "likely AI", and anything in between is "uncertain".</p>'
