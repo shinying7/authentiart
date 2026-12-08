@@ -11,6 +11,7 @@
 <body>
   <main class="container" id="app">
     <section class="hero">
+      <div class="hero-ridges" aria-hidden="true"><i class="ridge ridge-human"></i><i class="ridge ridge-ai"></i></div>
       <div class="hero-copy">
         <h1>Show where your work came from</h1>
         <p>AuthentiArt records when you upload an image or video, estimates whether a person or an AI made it, and lets anyone test their eye against the results.</p>
@@ -22,6 +23,7 @@
       </div>
 
       <article class="tag sample" aria-label="Example provenance record">
+        <i class="scan" aria-hidden="true"></i>
         <div class="sample-head">
           <div>
             <h3>harbour-sketch.png</h3>
@@ -32,7 +34,7 @@
         <dl class="record">
           <dt>Record</dt><dd class="mono">M014</dd>
           <dt>Uploaded</dt><dd>26 Nov 2026, 09:12</dd>
-          <dt>Fingerprint</dt><dd class="mono">9f2c71d0&hellip;b44e1a</dd>
+          <dt>Fingerprint</dt><dd class="mono" id="fp" data-final="9f2c71d0&hellip;b44e1a">9f2c71d0&hellip;b44e1a</dd>
           <dt>Declared</dt><dd><span class="badge badge-human">Human-made</span></dd>
           <dt>Detected</dt><dd><span class="badge badge-human">Likely human</span></dd>
           <dt>Confidence</dt>
@@ -44,28 +46,53 @@
       </article>
     </section>
 
-    <section class="how" aria-labelledby="how-title">
+    <section class="bento" aria-labelledby="how-title">
       <h2 id="how-title" class="sr-only">What you can do on AuthentiArt</h2>
-      <div class="how-item">
-        <h3>Register your work</h3>
-        <p>Upload an image or video and say how it was made. You get a timestamped record with its SHA-256 fingerprint and a detection report.</p>
-      </div>
-      <div class="how-item">
-        <h3>Check any file</h3>
-        <p>Drop a file into Lookup to see whether an identical copy was registered first, and by whom.</p>
-      </div>
-      <div class="how-item">
-        <h3>Test your eye</h3>
-        <p>Guess whether gallery works are human-made or AI-generated, then compare your accuracy with the detector's.</p>
-      </div>
-    </section>
 
-        <section class="card stack" id="versus" style="margin-top:2.5rem">
-      <h3>Humans vs AI: who guesses better?</h3>
-      <p>Humans: <b id="humanText">0%</b></p>
-      <div class="meter meter-human"><span id="humanBar"></span></div>
-      <p>AI detector: <b id="aiText">0%</b></p>
-      <div class="meter meter-ai"><span id="aiBar"></span></div>
+      <article class="card bento-cell bento-a">
+        <div class="bento-text">
+          <h3>Register your work</h3>
+          <p>Upload an image or video and say how it was made. You get a timestamped record with its SHA-256 fingerprint and a detection report.</p>
+        </div>
+        <div class="flow" aria-hidden="true">
+          <div class="flow-row">
+            <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>harbour-sketch.png</span>
+            <span class="flow-line"><i></i></span>
+            <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>26 Nov, 09:12</span>
+            <span class="flow-line"><i></i></span>
+            <span class="chip chip-hash"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M9.5 4 8 20M16 4l-1.5 16"/></svg>SHA-256</span>
+          </div>
+          <div class="hexwall"><div class="hexrun">
+            <span>9f2c71d0a3b5e8c4 7d1f0a96b44e1a30</span><span>c18e5b2f9a07d34e 60b1c9f8a2d5e7b3</span><span>4a7d0e93b1c8f562 e90a3d7b15c2f84e</span><span>b3e6a19d4c075f82 1d9b0c6e3a74f58a</span><span>72c0f5a8e1b94d36 a8f3d02c7b6e1950</span><span>e5d19a3c8b704f26 3c7a95e0d1b84f6a</span>
+            <span>9f2c71d0a3b5e8c4 7d1f0a96b44e1a30</span><span>c18e5b2f9a07d34e 60b1c9f8a2d5e7b3</span><span>4a7d0e93b1c8f562 e90a3d7b15c2f84e</span><span>b3e6a19d4c075f82 1d9b0c6e3a74f58a</span><span>72c0f5a8e1b94d36 a8f3d02c7b6e1950</span><span>e5d19a3c8b704f26 3c7a95e0d1b84f6a</span>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="card bento-cell bento-b">
+        <div class="bento-text">
+          <h3>Check any file</h3>
+          <p>Drop a file into Lookup to see whether an identical copy was registered first, and by whom.</p>
+        </div>
+        <div class="drop-demo" aria-hidden="true">
+          <span class="drop-file"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span>
+          <span class="drop-box"></span>
+          <span class="drop-result"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Registered first</span>
+        </div>
+      </article>
+
+      <article class="card bento-cell bento-c" id="versus">
+        <div class="bento-text">
+          <h3>Test your eye</h3>
+          <p>Guess whether gallery works are human-made or AI-generated, then compare your accuracy with the detector's.</p>
+        </div>
+        <div class="vs-mini">
+          <p>Humans <b id="humanText">0%</b></p>
+          <div class="meter meter-human"><span id="humanBar"></span></div>
+          <p>AI detector <b id="aiText">0%</b></p>
+          <div class="meter meter-ai"><span id="aiBar"></span></div>
+        </div>
+      </article>
     </section>
 
     <section style="margin-top:2.5rem">

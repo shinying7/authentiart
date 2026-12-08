@@ -71,11 +71,22 @@ function cardHtml(item) {
     type = 'Video';
   }
 
-  return '<a class="tag" style="display:block; text-decoration:none" href="report.html?id=' + encodeURIComponent(item.id) + '">'
-    + '<div class="thumb">' + thumb + '</div>'
+  // a small chip over the picture shows the verdict at a glance
+  let chip = '';
+  if (item.labelsHidden) {
+    chip = '<span class="thumb-chip">Guess it in the Challenge</span>';
+  } else {
+    let tone = '';
+    if (item.finalLabel === 'HUMAN') { tone = ' is-human'; }
+    if (item.finalLabel === 'AI') { tone = ' is-ai'; }
+    chip = '<span class="thumb-chip' + tone + '">' + escapeHtml(Labels.final[item.finalLabel]) + '</span>';
+  }
+
+  return '<a class="tag hover-lift" style="text-decoration:none" href="report.html?id=' + encodeURIComponent(item.id) + '">'
+    + '<div class="thumb">' + chip + '<span class="thumb-type">' + type + '</span>' + thumb + '</div>'
     + '<h3>' + escapeHtml(item.originalName) + '</h3>'
     + '<p class="muted">by ' + creator + '</p>'
-    + '<p class="muted">' + type + ' · ' + escapeHtml(formatTime(item.timestamp)) + '</p>'
+    + '<p class="muted">' + escapeHtml(formatTime(item.timestamp)) + '</p>'
     + '<p>' + label + '</p>'
     + '</a>';
 }
@@ -92,6 +103,21 @@ for (let i = 0; i < typeButtons.length; i++) {
     showGallery();
   });
 }
+
+// the pill slides under the chosen option
+function movePill() {
+  const seg = document.getElementById('seg');
+  const pill = seg.querySelector('.seg-pill');
+  const on = seg.querySelector('.btn-primary');
+  pill.style.width = on.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + (on.offsetLeft) + 'px)';
+}
+for (let i = 0; i < typeButtons.length; i++) {
+  typeButtons[i].addEventListener('click', movePill);
+}
+window.addEventListener('resize', movePill);
+window.addEventListener('load', movePill);
+movePill();
 
 // filter dropdown: label
 document.getElementById('labelFilter').addEventListener('change', function () {
@@ -117,7 +143,37 @@ function setupCarousel() {
   document.getElementById('featured').hidden = false;
   document.getElementById('prevBtn').onclick = function () { showCard(current - 1); };
   document.getElementById('nextBtn').onclick = function () { showCard(current + 1); };
-  setInterval(function () { showCard(current + 1); }, 4000);   // auto play
+
+  // dots under the carousel
+  let dots = '';
+  const total = document.querySelectorAll('.car-card').length;
+  for (let i = 0; i < total; i++) {
+    dots = dots + '<i data-i="' + i + '"></i>';
+  }
+  const dotBox = document.getElementById('carDots');
+  dotBox.innerHTML = dots;
+  dotBox.addEventListener('click', function (e) {
+    if (e.target.dataset.i !== undefined) { showCard(Number(e.target.dataset.i)); }
+  });
+
+  // drag or swipe to move; autoplay pauses while the pointer is over the carousel
+  const track = document.getElementById('track');
+  let startX = null;
+  track.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+  track.addEventListener('pointerup', function (e) {
+    if (startX !== null && Math.abs(e.clientX - startX) > 45) {
+      showCard(current + (e.clientX < startX ? 1 : -1));
+      track.dataset.dragged = '1';
+    }
+    startX = null;
+  });
+  track.addEventListener('click', function (e) {
+    if (track.dataset.dragged) { e.preventDefault(); track.dataset.dragged = ''; }
+  }, true);
+  let paused = false;
+  document.getElementById('carousel').addEventListener('pointerenter', function () { paused = true; });
+  document.getElementById('carousel').addEventListener('pointerleave', function () { paused = false; });
+  setInterval(function () { if (!paused && !document.hidden) { showCard(current + 1); } }, 4500);   // auto play
   showCard(0);
 }
 
@@ -137,6 +193,20 @@ function showCard(index) {
     } else {
       cards[i].className = 'car-card is-hidden';
     }
+  }
+
+  // caption and dots follow the centre work
+  const info = document.querySelector('.car-info');
+  const item = allItems[current];
+  info.classList.add('is-swap');
+  setTimeout(function () {
+    document.getElementById('carName').textContent = item.originalName;
+    document.getElementById('carMeta').textContent = 'by ' + item.creatorName;
+    info.classList.remove('is-swap');
+  }, 220);
+  const dots = document.querySelectorAll('#carDots i');
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.toggle('is-on', i === current);
   }
 }
 loadGallery();
