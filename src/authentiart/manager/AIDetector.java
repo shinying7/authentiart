@@ -1,5 +1,7 @@
 package authentiart.manager;
 
+// handle image detection process. uses the external AI API and heuristic analysis. If API works it will combine the both scores. if not it uses heuristic analysis as a fallback
+
 import authentiart.exception.AIServiceException; // handles errors from the AI service
 import authentiart.model.DetectionResult; // stores the final detection result
 import authentiart.util.AppConfig; // Reads API setting from configuration file
@@ -180,6 +182,7 @@ public class AIDetector{
             String apiReason = "";
             String failure = null;
 
+            // sent to AI API
             try {
                 String[] answer = callApi(bytes);
 

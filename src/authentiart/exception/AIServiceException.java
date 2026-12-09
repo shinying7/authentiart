@@ -7,6 +7,6 @@ package authentiart.exception;
  */
 public class AIServiceException extends AuthentiArtException {
     public AIServiceException(String message) {
-        super(message);
+        super(message); 
     }
 }
