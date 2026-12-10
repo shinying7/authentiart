@@ -1,0 +1,4 @@
+M001|50|10|22|false|The image shows a natural landscape with consistent lighting and realistic reflections. Heuristic: No EXIF (it may have been stripped)
+M002|50|10|22|false|The image shows a realistic photograph of food with natural lighting and textures. Heuristic: No EXIF (it may have been stripped)
+M003|50|85|74|false|The scene has a slightly surreal, overly perfect composition and lighting that is common in AI-generated images. Heuristic: No EXIF (it may have been stripped)
+M004|50|85|74|false|The image has an unnaturally smooth texture and perfect lighting typical of AI generation. Heuristic: No EXIF (it may have been stripped)
