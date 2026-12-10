@@ -7,7 +7,8 @@ import java.io.IOException;
  * Keep every path and limit here so nobody hard-codes them in other classes.
  */
 public class AppConfig {
-    public static final int PORT = 8080;
+    /* Hosting platforms (Render, etc.) give the port in the PORT environment variable. Locally it stays 8080. */
+    public static final int PORT = readPort();
 
     public static final String DATA_DIR = "data";
     public static final String SAMPLE_DIR = "data-sample";
@@ -35,6 +36,33 @@ public class AppConfig {
      * Returns null when the file or the key does not exist.
      */
     public static String getConfigValue(String key) {
+        if (new java.io.File(CONFIG_FILE).exists()) {
+            String fromFile = readFromFile(key);
+            if (fromFile != null && fromFile.length() > 0) {
+                return fromFile;
+            }
+        }
+        /* On a server there is no config.txt: use an environment variable with the same name. */
+        String fromEnv = System.getenv(key);
+        if (fromEnv != null && fromEnv.trim().length() > 0) {
+            return fromEnv.trim();
+        }
+        return null;
+    }
+
+    private static int readPort() {
+        String value = System.getenv("PORT");
+        if (value != null) {
+            try {
+                return Integer.parseInt(value.trim());
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid PORT value, using 8080");
+            }
+        }
+        return 8080;
+    }
+
+    private static String readFromFile(String key) {
         try {
             String[] lines = TextFile.readLines(CONFIG_FILE);
             for (int i = 0; i < lines.length; i++) {
