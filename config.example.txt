@@ -1,7 +1,8 @@
 # AI service settings. Copy this file to config.txt and fill in the values.
 # config.txt is ignored by Git. NEVER commit a real API key.
+# On a hosting server you can set API_URL, API_KEY and MODEL as environment variables instead.
 #
 
-API_URL=
-API_KEY=
-MODEL=
+API_URL=https://api.ilmu.ai/v1/chat/completions
+API_KEY=put-your-ilmu-api-key-here
+MODEL=ilmu-vision-v1.3
